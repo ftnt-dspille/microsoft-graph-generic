@@ -1,0 +1,556 @@
+{
+  "name": "microsoft-graph-generic",
+  "label": "Microsoft Graph (Generic)",
+  "version": "1.0.0",
+  "description": "Generic Microsoft Graph connector. Calls any endpoint of the Microsoft Graph REST API with any HTTP method, follows @odata.nextLink pagination, submits $batch request groups, and downloads binary content as base64 - so every Graph surface (users, groups, mail, Teams, Sentinel, Intune, security alerts, whatever your tenant grants) is reachable without connector updates. Authentication supports five methods through MSAL: client secret, client certificate (PEM private key with thumbprint or public certificate, including Subject Name/Issuer), device code (two operations: start, sign in at microsoft.com/devicelogin, complete), authorization code with PKCE for delegated access (two operations: get the sign-in URL, complete with the redirected URL), and Azure managed identity (system- or user-assigned) for FortiSOAR on an Azure VM or Arc server. Delegated tokens persist in the connector configuration between playbook runs. Auth methods that need no user (secret, certificate, managed identity) use app permissions; device code and authorization code act on behalf of the signed-in user.",
+  "publisher": "Fortinet",
+  "category": "Utilities",
+  "cs_compatible": true,
+  "cs_approved": false,
+  "icon_small_name": "msgraph_small.png",
+  "icon_large_name": "msgraph_large.png",
+  "configuration": {
+    "fields": [
+      {
+        "name": "auth_method",
+        "title": "Authentication Method",
+        "type": "select",
+        "editable": true,
+        "visible": true,
+        "required": true,
+        "options": [
+          "Client Secret",
+          "Client Certificate",
+          "Device Code",
+          "Authorization Code",
+          "Managed Identity"
+        ],
+        "value": "Client Secret",
+        "description": "How access tokens are acquired. Client Secret and Client Certificate use app permissions (client credentials). Device Code and Authorization Code act on behalf of a signed-in user (delegated permissions) and need their one-time login operations. Managed Identity uses the identity of the Azure VM or Arc server FortiSOAR runs on.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "tenant_id",
+        "title": "Tenant ID",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "placeholder": "e.g. 00000000-0000-0000-0000-000000000000 or contoso.onmicrosoft.com",
+        "description": "Microsoft Entra ID tenant (directory) ID or domain. Required for every method except Managed Identity.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "client_id",
+        "title": "Client ID",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "description": "Application (client) ID of the Entra ID app registration. Required for every method except Managed Identity (where it selects a user-assigned identity).",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "client_secret",
+        "title": "Client Secret",
+        "type": "password",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "description": "Client secret of the app registration. Required for the Client Secret method.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "private_key",
+        "title": "Private Key (PEM)",
+        "type": "password",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "description": "PEM private key of the certificate uploaded to the app registration (Client Certificate method). A private-key File field is also accepted.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "public_certificate",
+        "title": "Public Certificate (PEM)",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "description": "(Optional, Client Certificate method) PEM public certificate matching the private key. With MSAL 1.35+ the SHA-256 thumbprint is computed from it; it also enables Subject Name/Issuer authentication.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "thumbprint",
+        "title": "Certificate Thumbprint",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "description": "(Optional, Client Certificate method) SHA-1 thumbprint of the certificate as shown in the app registration. Provide this or the public certificate.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "certificate_passphrase",
+        "title": "Private Key Passphrase",
+        "type": "password",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "description": "(Optional, Client Certificate method) Passphrase if the private key is encrypted.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "managed_identity_client_id",
+        "title": "Managed Identity Client ID",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "description": "(Optional, Managed Identity method) Client ID of the user-assigned managed identity. Leave empty for the system-assigned identity.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "authority_host",
+        "title": "Authority Host",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "value": "https://login.microsoftonline.com",
+        "description": "Microsoft Entra ID authority host. Default: https://login.microsoftonline.com; sovereign clouds use their own, for example https://login.microsoftonline.us or https://login.china.cloudapi.cn.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "graph_host",
+        "title": "Graph Host",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "value": "graph.microsoft.com",
+        "description": "Microsoft Graph endpoint host. Default: graph.microsoft.com; national clouds use their own, for example graph.microsoft.us or microsoftgraph.chinacloudapi.cn.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "api_version",
+        "title": "API Version",
+        "type": "select",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "options": [
+          "v1.0",
+          "beta"
+        ],
+        "value": "v1.0",
+        "description": "Graph API version used for relative URLs. An explicit /v1.0/ or /beta/ prefix on the operation URL overrides it.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "scopes",
+        "title": "Scopes",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "placeholder": "e.g. https://graph.microsoft.com/.default",
+        "description": "(Optional) Space- or comma-separated scopes. Default: https://<graph host>/.default. Delegated methods always add offline_access so tokens can be refreshed.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "redirect_url",
+        "title": "Redirect URL",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "value": "http://localhost",
+        "description": "(Authorization Code method) Redirect URI registered on the app as a Mobile and desktop application platform. Default: http://localhost.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "verify_ssl",
+        "title": "Verify SSL",
+        "type": "checkbox",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "value": true,
+        "description": "Specifies whether SSL certificates are to be verified.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "timeout",
+        "title": "Request Timeout (seconds)",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "value": "30",
+        "description": "Per-request timeout in seconds applied to token and Graph calls.",
+        "isOnChange": false,
+        "onchange": {}
+      }
+    ]
+  },
+  "operations": [
+    {
+      "operation": "health_check",
+      "title": "Health Check",
+      "description": "Verify the configuration end to end: acquire a token with the configured method and GET /$metadata, the one Graph endpoint any valid token can read.",
+      "enabled": true,
+      "annotation": "health_check",
+      "category": "investigation",
+      "parameters": [],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "connected": {
+            "type": "boolean"
+          },
+          "graph_host": {
+            "type": "string"
+          },
+          "api_version": {
+            "type": "string"
+          },
+          "auth_method": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "operation": "execute_graph_request",
+      "title": "Execute Graph Request",
+      "description": "Calls any Microsoft Graph endpoint with any HTTP method. The URL is a Graph path such as /v1.0/users or me/sendMail (a full URL is refused so the token only ever goes to the configured Graph host). Optionally follows @odata.nextLink to collect every page, or downloads a binary response as base64.",
+      "enabled": true,
+      "annotation": "execute_graph_request",
+      "category": "miscellaneous",
+      "parameters": [
+        {
+          "title": "URL",
+          "type": "text",
+          "name": "url",
+          "placeholder": "e.g. /v1.0/users",
+          "description": "Graph path, with or without a leading version segment (/v1.0/users, /beta/..., users).",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Method",
+          "type": "select",
+          "name": "method",
+          "description": "HTTP method. Defaults to GET.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ],
+          "value": "GET"
+        },
+        {
+          "title": "Query Parameters",
+          "type": "json",
+          "name": "query_params",
+          "description": "(Optional) JSON object of query string parameters, for example {\"$select\": \"displayName,mail\", \"$top\": 25}.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Request Body",
+          "type": "json",
+          "name": "request_body",
+          "description": "(Optional) JSON body sent with POST, PUT and PATCH. Non-JSON text is sent as plain text.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Extra Headers",
+          "type": "json",
+          "name": "extra_headers",
+          "description": "(Optional) JSON object of extra request headers, for example {\"ConsistencyLevel\": \"eventual\"} for advanced queries.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Paginate",
+          "type": "checkbox",
+          "name": "paginate",
+          "description": "Follow @odata.nextLink and merge every page's value array into one items list. GET requests only.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": false
+        },
+        {
+          "title": "Max Pages",
+          "type": "integer",
+          "name": "max_pages",
+          "description": "(Optional, with Paginate) Stop after this many pages. Default 10, at most 100.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Download",
+          "type": "checkbox",
+          "name": "download",
+          "description": "Return a binary GET response as base64 content (content_base64, content_type, size), for example a file or photo.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": false
+        },
+        {
+          "title": "API Version",
+          "type": "select",
+          "name": "api_version",
+          "description": "(Optional) Override the configured API version for this request.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "v1.0",
+            "beta"
+          ]
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "response": {
+            "type": "object"
+          },
+          "items": {
+            "type": "array"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "content_base64": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "graph_batch",
+      "title": "Graph Batch",
+      "description": "Submit a JSON array of requests as one Graph $batch POST (at most 20 requests, relative URLs, each with id, method and url). Returns every individual response plus the ids that failed.",
+      "enabled": true,
+      "annotation": "graph_batch",
+      "category": "miscellaneous",
+      "parameters": [
+        {
+          "title": "Requests",
+          "type": "json",
+          "name": "requests",
+          "placeholder": "e.g. [{\"id\": \"1\", \"method\": \"GET\", \"url\": \"/me\"}]",
+          "description": "JSON array of up to 20 batch requests with relative URLs.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "API Version",
+          "type": "select",
+          "name": "api_version",
+          "description": "(Optional) Override the configured API version for the batch call.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "v1.0",
+            "beta"
+          ]
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "responses": {
+            "type": "array"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "failed_count": {
+            "type": "integer"
+          },
+          "failed_ids": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "operation": "start_device_login",
+      "title": "Start Device Login",
+      "description": "Begins the device code flow (Auth Method: Device Code): returns a user code and the microsoft.com/devicelogin URL. Sign in there with the account, then run Complete Device Login. The pending flow is stored in the connector configuration.",
+      "enabled": true,
+      "annotation": "start_device_login",
+      "category": "miscellaneous",
+      "parameters": [],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "user_code": {
+            "type": "string"
+          },
+          "verification_uri": {
+            "type": "string"
+          },
+          "expires_in": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "complete_device_login",
+      "title": "Complete Device Login",
+      "description": "Finishes the device code flow started by Start Device Login: polls Entra ID until you have signed in (bounded by Wait Seconds), stores the tokens in the connector configuration, and reports the signed-in user.",
+      "enabled": true,
+      "annotation": "complete_device_login",
+      "category": "miscellaneous",
+      "parameters": [
+        {
+          "title": "Wait Seconds",
+          "type": "integer",
+          "name": "wait_seconds",
+          "description": "(Optional) How long to wait for you to finish signing in, between 5 and 600. Default 120.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "signed_in": {
+            "type": "boolean"
+          },
+          "username": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "string"
+          },
+          "expires_on": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "get_auth_code_url",
+      "title": "Get Auth Code URL",
+      "description": "Begins the delegated authorization code flow with PKCE (Auth Method: Authorization Code): returns the sign-in URL for the configured redirect URL. Open it, sign in as the user, then pass the address you were redirected to (including ?code=...) to Complete Auth Login.",
+      "enabled": true,
+      "annotation": "get_auth_code_url",
+      "category": "miscellaneous",
+      "parameters": [],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "authorization_url": {
+            "type": "string"
+          },
+          "redirect_uri": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "complete_auth_login",
+      "title": "Complete Auth Login",
+      "description": "Finishes the authorization code flow: pass the full redirected URL (or just the code) from the sign-in. Validates the state, stores the tokens in the connector configuration for later operations, and reports the signed-in user.",
+      "enabled": true,
+      "annotation": "complete_auth_login",
+      "category": "miscellaneous",
+      "parameters": [
+        {
+          "title": "Redirected URL",
+          "type": "text",
+          "name": "redirected_url",
+          "placeholder": "e.g. http://localhost/?code=...&state=...",
+          "description": "The full address the sign-in redirected you to. Either this or Code is required.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Code",
+          "type": "text",
+          "name": "code",
+          "description": "(Optional) Just the authorization code, if you did not paste the full URL.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "signed_in": {
+            "type": "boolean"
+          },
+          "username": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "string"
+          },
+          "expires_on": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  ]
+}
