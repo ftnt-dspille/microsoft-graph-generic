@@ -71,7 +71,7 @@ configuration, pagination, batch validation, download, and the URL guards.
 
 ## Packaging
 
-`scripts/package.sh` builds `dist/microsoft-graph-generic-<version>.tgz`
-(single top-level `microsoft-graph-generic/` directory). Prefers git-tracked
+`scripts/package.sh` builds `dist/microsoft-graph-generic-v2-<version>.tgz`
+(single top-level `microsoft-graph-generic-v2/` directory). Prefers git-tracked
 files, falls back to the working tree excluding tests / scripts / dist /
 caches.

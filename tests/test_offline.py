@@ -28,7 +28,7 @@ def test_info_json_and_operations_agree():
     info = json.loads((CONNECTOR_DIR / 'info.json').read_text())
     declared = {op['operation'] for op in info['operations']}
     assert declared == set(operations), 'info.json and operations.py disagree'
-    assert info['name'] == 'microsoft-graph-generic'
+    assert info['name'] == 'microsoft-graph-generic-v2'
 
 
 def test_client_boundary_methods_exist():
@@ -342,7 +342,7 @@ def test_persist_calls_the_platform_writer(config, connector_info, monkeypatch):
     auth_module.persist(config, connector_info, {'msal_token_cache': '{}'})
     assert len(calls) == 1
     name, version, saved, config_id = calls[0]
-    assert name == 'microsoft-graph-generic'
-    assert version == '1.0.0'
+    assert name == 'microsoft-graph-generic-v2'
+    assert version == '2.0.0'
     assert config_id == 'cfg-123'
     assert saved['msal_token_cache'] == '{}'

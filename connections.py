@@ -22,7 +22,7 @@ from connectors.core.connector import ConnectorError, get_logger
 
 from .auth import GraphAuth
 
-logger = get_logger('microsoft-graph-generic')
+logger = get_logger('microsoft-graph-generic-v2')
 
 DEFAULT_TIMEOUT = 30
 MAX_BATCH_REQUESTS = 20

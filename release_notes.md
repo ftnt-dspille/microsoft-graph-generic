@@ -1,5 +1,9 @@
 # Release notes
 
+## 2.0.0
+
+- Renamed the connector to `microsoft-graph-generic-v2` (label "Microsoft Graph (Generic) v2"). It was `microsoft-graph-generic`. Install `microsoft-graph-generic-v2` alongside `microsoft-graph-generic`: this is a separate connector, not an upgrade in place, and `microsoft-graph-generic` and its configurations are left as they are.
+
 ## 1.0.0
 
 Initial release.

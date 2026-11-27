@@ -38,7 +38,7 @@ except ImportError:  # offline test stubs provide their own
     def update_connnector_config(*args, **kwargs):
         raise ConnectorError('update_connnector_config is unavailable outside FortiSOAR')
 
-logger = get_logger('microsoft-graph-generic')
+logger = get_logger('microsoft-graph-generic-v2')
 
 DEFAULT_AUTHORITY = 'https://login.microsoftonline.com'
 DEFAULT_GRAPH_HOST = 'graph.microsoft.com'
