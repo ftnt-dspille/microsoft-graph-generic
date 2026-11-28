@@ -1,0 +1,287 @@
+# Use-case playbooks for the microsoft-graph-generic-v2 connector (v3.0.0).
+#
+# Three playbooks, each a small enrichment or listing use case built on the
+# generic Graph operations:
+#
+#   1. Graph Batch - Directory Lookups   graph_batch, two users in one $batch
+#   2. Graph User Enrichment             graph_batch, user + manager, with a
+#                                        404 (not found) and an error branch
+#   3. Graph Paginated User Listing      execute_api_request with paginate
+#
+# Why graph_batch for the lookups: Graph answers a failing sub-request inside
+# the $batch response (status 404, 400 ...) instead of raising, so one playbook
+# can branch on each lookup's status. A single execute_api_request raises on a
+# 404 and would stop the run before any branch could read it.
+#
+# Connector steps use the connector's default configuration (config: '').
+# Mark the configuration to run against as default on the box before a live
+# run. Inputs fall back to contoso.example placeholders.
+#
+# Requires: the connector configured with an app registration holding the
+# Graph application permission User.Read.All (admin consented) for the user
+# lookups; Mail or other permissions are not needed by these playbooks.
+
+collection: Sample - Microsoft Graph (Generic) v2 - 3.0.0
+description: >-
+  Use-case playbooks for the "Microsoft Graph (Generic) v2" connector: batched
+  directory lookups, user enrichment with manager and not-found branches, and
+  a paginated user listing. Clone these into your own collection before
+  editing; the sample collection is replaced on connector upgrade.
+visible: true
+tags:
+  - microsoft-graph-generic-v2
+  - Microsoft
+  - graph
+
+playbooks:
+
+  - name: Graph Batch - Directory Lookups
+    description: >-
+      Looks up two users in one Graph $batch request and branches on the
+      result. When both lookups succeed the outcome is all_found; when one or
+      more sub-requests fail (for example a UPN that does not exist) the outcome
+      is partial and the failed request ids are reported.
+
+      Inputs: upn_a and upn_b
+      (user principal names; defaults are placeholders).
+      Outputs: outcome (all_found or partial), failed_ids.
+    is_active: true
+    debug: true
+    parameters: [upn_a, upn_b]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Run Graph Batch Lookups
+        inputVariables:
+          - {name: upn_a, type: string, label: First UPN}
+          - {name: upn_b, type: string, label: Second UPN}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: Batch Lookup
+        vars:
+          upn_a: "{{ vars.input.params.upn_a | default('alice@contoso.example', true) }}"
+          upn_b: "{{ vars.input.params.upn_b | default('bob@contoso.example', true) }}"
+
+      - name: Batch Lookup
+        type: connector
+        next: Batch Result
+        connector: microsoft-graph-generic-v2
+        operation: graph_batch
+        config: ''
+        params:
+          requests:
+            - {id: "a", method: GET, url: "/users/{{ vars.upn_a }}?$select=id,userPrincipalName,displayName"}
+            - {id: "b", method: GET, url: "/users/{{ vars.upn_b }}?$select=id,userPrincipalName,displayName"}
+
+      - name: Batch Result
+        type: decision
+        conditions:
+          - display: All lookups succeeded
+            when: "{{ vars.steps.Batch_Lookup.data.failed_count == 0 }}"
+            next: Mark All Found
+        default: Mark Partial
+
+      - name: Mark All Found
+        type: set_variable
+        next: End Batch
+        vars:
+          outcome: all_found
+          failed_ids: []
+
+      - name: Mark Partial
+        type: set_variable
+        next: End Batch
+        vars:
+          outcome: partial
+          failed_ids: "{{ vars.steps.Batch_Lookup.data.failed_ids }}"
+
+      - name: End Batch
+        type: end
+
+  - name: Graph User Enrichment
+    description: >-
+      Fetches one user and, if the user exists, their manager, in a single
+      $batch request. Outcomes: found_with_manager, found_no_manager,
+      not_found (the user does not exist), or error (any other failure, such
+      as an invalid $select field). The outcome and the user and manager
+      fields are set on variables for the caller to write back onto a record.
+
+      Inputs: upn (user principal name), select_fields (the user
+      $select list; the default is the standard set).
+      Outputs: outcome, user_id, user_display_name, manager_upn, error_status.
+    is_active: true
+    debug: true
+    parameters: [upn, select_fields]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Run Graph User Enrichment
+        inputVariables:
+          - {name: upn, type: string, label: User Principal Name}
+          - {name: select_fields, type: string, label: User $select Fields}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: Enrichment Batch
+        vars:
+          upn: "{{ vars.input.params.upn | default('alice@contoso.example', true) }}"
+          select_fields: "{{ vars.input.params.select_fields | default('id,userPrincipalName,displayName,jobTitle', true) }}"
+
+      - name: Enrichment Batch
+        type: connector
+        next: User Found
+        connector: microsoft-graph-generic-v2
+        operation: graph_batch
+        config: ''
+        params:
+          requests:
+            - {id: "user", method: GET, url: "/users/{{ vars.upn }}?$select={{ vars.select_fields }}"}
+            - {id: "manager", method: GET, url: "/users/{{ vars.upn }}/manager?$select=userPrincipalName,displayName"}
+
+      - name: User Found
+        type: decision
+        conditions:
+          - display: User found
+            when: "{{ vars.steps.Enrichment_Batch.data.responses[0].status == 200 }}"
+            next: Manager Found
+          - display: User does not exist
+            when: "{{ vars.steps.Enrichment_Batch.data.responses[0].status == 404 }}"
+            next: Mark Not Found
+        default: Mark Error
+
+      - name: Manager Found
+        type: decision
+        conditions:
+          - display: Manager exists
+            when: "{{ vars.steps.Enrichment_Batch.data.responses[1].status == 200 }}"
+            next: Mark Found With Manager
+        default: Mark Found No Manager
+
+      - name: Mark Found With Manager
+        type: set_variable
+        next: End Enrichment
+        vars:
+          outcome: found_with_manager
+          user_id: "{{ vars.steps.Enrichment_Batch.data.responses[0].body.id | default('', true) }}"
+          user_display_name: "{{ vars.steps.Enrichment_Batch.data.responses[0].body.displayName | default('', true) }}"
+          manager_upn: "{{ vars.steps.Enrichment_Batch.data.responses[1].body.userPrincipalName | default('', true) }}"
+          error_status: 0
+
+      - name: Mark Found No Manager
+        type: set_variable
+        next: End Enrichment
+        vars:
+          outcome: found_no_manager
+          user_id: "{{ vars.steps.Enrichment_Batch.data.responses[0].body.id | default('', true) }}"
+          user_display_name: "{{ vars.steps.Enrichment_Batch.data.responses[0].body.displayName | default('', true) }}"
+          manager_upn: ""
+          error_status: 0
+
+      - name: Mark Not Found
+        type: set_variable
+        next: End Enrichment
+        vars:
+          outcome: not_found
+          user_id: ""
+          user_display_name: ""
+          manager_upn: ""
+          error_status: 404
+
+      - name: Mark Error
+        type: set_variable
+        next: End Enrichment
+        vars:
+          outcome: error
+          user_id: ""
+          user_display_name: ""
+          manager_upn: ""
+          error_status: "{{ vars.steps.Enrichment_Batch.data.responses[0].status }}"
+
+      - name: End Enrichment
+        type: end
+
+  - name: Graph Paginated User Listing
+    description: >-
+      Lists users whose display name starts with a prefix, following every
+      @odata.nextLink page (bounded by Max Pages). Outcome listed when at least
+      one user matches, no_matches otherwise. The matched users are kept in
+      vars.matched_users for later steps.
+
+      Inputs: name_prefix (empty lists every user, up to Max
+      Pages of results), max_pages.
+      Outputs: outcome, matched_count, matched_users.
+    is_active: true
+    debug: true
+    parameters: [name_prefix, max_pages]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Run Graph Paginated Listing
+        inputVariables:
+          - {name: name_prefix, type: string, label: Display Name Prefix}
+          - {name: max_pages, type: string, label: Max Pages}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: Paged Listing
+        vars:
+          name_prefix: "{{ vars.input.params.name_prefix | default('', true) }}"
+          max_pages: "{{ vars.input.params.max_pages | default('2', true) }}"
+
+      - name: Paged Listing
+        type: connector
+        next: Listing Result
+        connector: microsoft-graph-generic-v2
+        operation: execute_api_request
+        config: ''
+        params:
+          url: /v1.0/users
+          method: GET
+          query_params:
+            "$select": "id,displayName,userPrincipalName"
+            "$filter": "startswith(displayName,'{{ vars.name_prefix }}')"
+            "$top": "2"
+          paginate: true
+          max_pages: "{{ vars.max_pages }}"
+          extra_headers:
+            ConsistencyLevel: eventual
+
+      - name: Listing Result
+        type: decision
+        conditions:
+          - display: Users matched
+            when: "{{ vars.steps.Paged_Listing.data.count | default(0) > 0 }}"
+            next: Mark Listed
+        default: Mark No Matches
+
+      - name: Mark Listed
+        type: set_variable
+        next: End Listing
+        vars:
+          outcome: listed
+          matched_count: "{{ vars.steps.Paged_Listing.data.count }}"
+          matched_users: "{{ vars.steps.Paged_Listing.data.items }}"
+
+      - name: Mark No Matches
+        type: set_variable
+        next: End Listing
+        vars:
+          outcome: no_matches
+          matched_count: 0
+          matched_users: []
+
+      - name: End Listing
+        type: end
