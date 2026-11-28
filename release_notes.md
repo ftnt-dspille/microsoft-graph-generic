@@ -1,5 +1,9 @@
 # Release notes
 
+## 3.0.1
+
+- Execute Graph Request and Execute API Request: Max Pages defaults to 10 and Complete Device Login wait defaults to 120; the Method and Max Pages tooltips say when they apply. Parameter names and values are unchanged.
+
 ## 3.0.0
 
 - Operation Execute API Request (`execute_api_request`): the generic Graph pass-through under the name the v2 connectors use. Same behaviour as Execute Graph Request, which stays for existing playbooks.

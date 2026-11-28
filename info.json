@@ -1,7 +1,7 @@
 {
   "name": "microsoft-graph-generic-v2",
   "label": "Microsoft Graph (Generic) v2",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Generic Microsoft Graph connector. Calls any endpoint of the Microsoft Graph REST API with any HTTP method, follows @odata.nextLink pagination, submits $batch request groups, and downloads binary content as base64 - so every Graph surface (users, groups, mail, Teams, Sentinel, Intune, security alerts, whatever your tenant grants) is reachable without connector updates. Authentication supports five methods through MSAL: client secret, client certificate (PEM private key with thumbprint or public certificate, including Subject Name/Issuer), device code (two operations: start, sign in at microsoft.com/devicelogin, complete), authorization code with PKCE for delegated access (two operations: get the sign-in URL, complete with the redirected URL), and Azure managed identity (system- or user-assigned) for FortiSOAR on an Azure VM or Arc server. Delegated tokens persist in the connector configuration between playbook runs. Auth methods that need no user (secret, certificate, managed identity) use app permissions; device code and authorization code act on behalf of the signed-in user.",
   "publisher": "Fortinet",
   "category": "Utilities",
@@ -251,11 +251,12 @@
           "title": "URL",
           "type": "text",
           "name": "url",
-          "placeholder": "e.g. /v1.0/users",
+          "placeholder": "/users",
           "description": "Graph path, with or without a leading version segment (/v1.0/users, /beta/..., users).",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "tooltip": "Graph path, for example /users or /v1.0/me."
         },
         {
           "title": "Method",
@@ -309,7 +310,23 @@
           "required": false,
           "editable": true,
           "visible": true,
-          "value": false
+          "value": false,
+          "onchange": {
+            "true": [
+              {
+                "title": "Max Pages",
+                "type": "integer",
+                "name": "max_pages",
+                "description": "(Optional) Stop after this many pages. Default 10, at most 100.",
+                "required": false,
+                "editable": true,
+                "visible": true,
+                "value": 10,
+                "tooltip": "Stop after this many pages (default 10, at most 100)."
+              }
+            ]
+          },
+          "tooltip": "Follow @odata.nextLink and merge the pages (GET only)."
         },
         {
           "title": "Max Pages",
@@ -318,7 +335,9 @@
           "description": "(Optional, with Paginate) Stop after this many pages. Default 10, at most 100.",
           "required": false,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "value": 10,
+          "tooltip": "Used with Paginate: stop after this many pages (default 10, at most 100)."
         },
         {
           "title": "Download",
@@ -328,7 +347,8 @@
           "required": false,
           "editable": true,
           "visible": true,
-          "value": false
+          "value": false,
+          "tooltip": "Return a binary response (a file or photo) as base64 content."
         },
         {
           "title": "API Version",
@@ -341,7 +361,9 @@
           "options": [
             "v1.0",
             "beta"
-          ]
+          ],
+          "placeholder": "Configured version",
+          "tooltip": "Override the configured API version for this request (empty: the configured one)."
         }
       ],
       "output_schema": {
@@ -380,11 +402,12 @@
           "title": "URL",
           "type": "text",
           "name": "url",
-          "placeholder": "e.g. /v1.0/users",
+          "placeholder": "/users",
           "description": "Graph path, with or without a leading version segment (/v1.0/users, /beta/..., users).",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "tooltip": "Graph path, for example /users or /v1.0/me."
         },
         {
           "title": "Method",
@@ -438,7 +461,23 @@
           "required": false,
           "editable": true,
           "visible": true,
-          "value": false
+          "value": false,
+          "onchange": {
+            "true": [
+              {
+                "title": "Max Pages",
+                "type": "integer",
+                "name": "max_pages",
+                "description": "(Optional) Stop after this many pages. Default 10, at most 100.",
+                "required": false,
+                "editable": true,
+                "visible": true,
+                "value": 10,
+                "tooltip": "Stop after this many pages (default 10, at most 100)."
+              }
+            ]
+          },
+          "tooltip": "Follow @odata.nextLink and merge the pages (GET only)."
         },
         {
           "title": "Max Pages",
@@ -447,7 +486,9 @@
           "description": "(Optional, with Paginate) Stop after this many pages. Default 10, at most 100.",
           "required": false,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "value": 10,
+          "tooltip": "Used with Paginate: stop after this many pages (default 10, at most 100)."
         },
         {
           "title": "Download",
@@ -457,7 +498,8 @@
           "required": false,
           "editable": true,
           "visible": true,
-          "value": false
+          "value": false,
+          "tooltip": "Return a binary response (a file or photo) as base64 content."
         },
         {
           "title": "API Version",
@@ -470,7 +512,9 @@
           "options": [
             "v1.0",
             "beta"
-          ]
+          ],
+          "placeholder": "Configured version",
+          "tooltip": "Override the configured API version for this request (empty: the configured one)."
         }
       ],
       "output_schema": {
@@ -591,7 +635,9 @@
           "description": "(Optional) How long to wait for you to finish signing in, between 5 and 600. Default 120.",
           "required": false,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "value": 120,
+          "tooltip": "Seconds to wait for the user to finish signing in (default 120)."
         }
       ],
       "output_schema": {
