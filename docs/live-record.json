@@ -115,6 +115,13 @@
       "run_pk": "500083",
       "branch": "Mark Listed All",
       "reason": "finished; branch taken: Mark Listed All"
+    },
+    {
+      "branch": "Graph User Enrichment: Mark Found No Manager",
+      "version": "3.0.1",
+      "status": "pass",
+      "ref": "502880",
+      "reason": "scratch user with no manager created and removed through microsoft-entra-id-v2 1.0.1; the enrichment batch returned the user with a 404 manager"
     }
   ]
 }
