@@ -15,7 +15,7 @@
 #
 # Connector steps use the connector's default configuration (config: '').
 # Mark the configuration to run against as default on the box before a live
-# run. Inputs fall back to contoso.example placeholders.
+# run. Inputs fall back to example.com placeholders.
 #
 # Requires: the connector configured with an app registration holding the
 # Graph application permission User.Read.All (admin consented) for the user
@@ -64,8 +64,8 @@ playbooks:
         type: set_variable
         next: Batch Lookup
         vars:
-          upn_a: "{{ vars.input.params.upn_a | default('alice@contoso.example', true) }}"
-          upn_b: "{{ vars.input.params.upn_b | default('bob@contoso.example', true) }}"
+          upn_a: "{{ vars.input.params.upn_a | default('alice@example.com', true) }}"
+          upn_b: "{{ vars.input.params.upn_b | default('bob@example.com', true) }}"
 
       - name: Batch Lookup
         type: connector
@@ -133,7 +133,7 @@ playbooks:
         type: set_variable
         next: Enrichment Batch
         vars:
-          upn: "{{ vars.input.params.upn | default('alice@contoso.example', true) }}"
+          upn: "{{ vars.input.params.upn | default('alice@example.com', true) }}"
           select_fields: "{{ vars.input.params.select_fields | default('id,userPrincipalName,displayName,jobTitle', true) }}"
 
       - name: Enrichment Batch

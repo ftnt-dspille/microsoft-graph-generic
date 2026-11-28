@@ -36,7 +36,7 @@
             "upn_b"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795894422,
+          "lastModifyDate": 1795906084,
           "collection": "/api/3/workflow_collections/2ffae02f-335d-568b-af37-d88be8bb5779",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/5f5e40f6-130c-51a8-a396-ab7d1a43787a",
@@ -103,8 +103,8 @@
               "name": "Resolve Inputs",
               "description": null,
               "arguments": {
-                "upn_a": "{{ vars.input.params.upn_a | default('alice@contoso.example', true) }}",
-                "upn_b": "{{ vars.input.params.upn_b | default('bob@contoso.example', true) }}"
+                "upn_a": "{{ vars.input.params.upn_a | default('alice@example.com', true) }}",
+                "upn_b": "{{ vars.input.params.upn_b | default('bob@example.com', true) }}"
               },
               "status": null,
               "top": "250",
@@ -324,7 +324,7 @@
             "select_fields"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795894422,
+          "lastModifyDate": 1795906084,
           "collection": "/api/3/workflow_collections/2ffae02f-335d-568b-af37-d88be8bb5779",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/c96f9d88-5aea-5192-9ad4-b1d70110eb54",
@@ -391,7 +391,7 @@
               "name": "Resolve Inputs",
               "description": null,
               "arguments": {
-                "upn": "{{ vars.input.params.upn | default('alice@contoso.example', true) }}",
+                "upn": "{{ vars.input.params.upn | default('alice@example.com', true) }}",
                 "select_fields": "{{ vars.input.params.select_fields | default('id,userPrincipalName,displayName,jobTitle', true) }}"
               },
               "status": null,
@@ -737,7 +737,7 @@
             "max_pages"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795894422,
+          "lastModifyDate": 1795906084,
           "collection": "/api/3/workflow_collections/2ffae02f-335d-568b-af37-d88be8bb5779",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/4de4053e-d31d-5db9-a702-f827abd5bde9",
