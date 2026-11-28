@@ -36,7 +36,7 @@
             "upn_b"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795885237,
+          "lastModifyDate": 1795887511,
           "collection": "/api/3/workflow_collections/2ffae02f-335d-568b-af37-d88be8bb5779",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/5f5e40f6-130c-51a8-a396-ab7d1a43787a",
@@ -120,7 +120,7 @@
               "arguments": {
                 "connector": "microsoft-graph-generic-v2",
                 "operation": "graph_batch",
-                "config": "e5ec29df-90dd-4cbe-8bef-8716fee25761",
+                "config": "9754b009-af07-42b5-a626-15b99dc0e865",
                 "params": {
                   "requests": [
                     {
@@ -135,7 +135,7 @@
                     }
                   ]
                 },
-                "version": "3.0.0",
+                "version": "3.0.1",
                 "name": "Microsoft Graph (Generic) v2",
                 "operationTitle": "Graph Batch",
                 "step_variables": [],
@@ -324,7 +324,7 @@
             "select_fields"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795885237,
+          "lastModifyDate": 1795887511,
           "collection": "/api/3/workflow_collections/2ffae02f-335d-568b-af37-d88be8bb5779",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/c96f9d88-5aea-5192-9ad4-b1d70110eb54",
@@ -408,7 +408,7 @@
               "arguments": {
                 "connector": "microsoft-graph-generic-v2",
                 "operation": "graph_batch",
-                "config": "e5ec29df-90dd-4cbe-8bef-8716fee25761",
+                "config": "9754b009-af07-42b5-a626-15b99dc0e865",
                 "params": {
                   "requests": [
                     {
@@ -423,7 +423,7 @@
                     }
                   ]
                 },
-                "version": "3.0.0",
+                "version": "3.0.1",
                 "name": "Microsoft Graph (Generic) v2",
                 "operationTitle": "Graph Batch",
                 "step_variables": [],
@@ -737,7 +737,7 @@
             "max_pages"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795885237,
+          "lastModifyDate": 1795887511,
           "collection": "/api/3/workflow_collections/2ffae02f-335d-568b-af37-d88be8bb5779",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/4de4053e-d31d-5db9-a702-f827abd5bde9",
@@ -821,7 +821,7 @@
               "arguments": {
                 "connector": "microsoft-graph-generic-v2",
                 "operation": "execute_api_request",
-                "config": "e5ec29df-90dd-4cbe-8bef-8716fee25761",
+                "config": "9754b009-af07-42b5-a626-15b99dc0e865",
                 "params": {
                   "url": "/v1.0/users",
                   "method": "GET",
@@ -836,7 +836,7 @@
                     "ConsistencyLevel": "eventual"
                   }
                 },
-                "version": "3.0.0",
+                "version": "3.0.1",
                 "name": "Microsoft Graph (Generic) v2",
                 "operationTitle": "Execute API Request",
                 "step_variables": [],
