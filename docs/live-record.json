@@ -1,0 +1,120 @@
+{
+  "connector": "microsoft-graph-generic-v2",
+  "version": "3.0.1",
+  "ops": [
+    {
+      "op": "health_check",
+      "version": "3.0.1",
+      "status": "pass",
+      "reason": "live call(s) at 3.0.1 returned data (M365 Lab client secret): object with keys: api_version, auth_method, connected, graph_host, scopes"
+    },
+    {
+      "op": "execute_graph_request",
+      "version": "3.0.1",
+      "status": "pass",
+      "reason": "live call(s) at 3.0.1 returned data (M365 Lab client secret): object with keys: count, items, pages; object with keys: response, status_code"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "3.0.1",
+      "status": "pass",
+      "reason": "live call(s) at 3.0.1 returned data (M365 Lab client secret): object with keys: response, status_code"
+    },
+    {
+      "op": "graph_batch",
+      "version": "3.0.1",
+      "status": "pass",
+      "reason": "live call(s) at 3.0.1 returned data (M365 Lab client secret): object with keys: failed_count, failed_ids, responses, status_code, total"
+    },
+    {
+      "op": "start_device_login",
+      "version": "3.0.1",
+      "status": "pass",
+      "reason": "live call(s) at 3.0.1 returned data (M365 Lab device code): object with keys: expires_in, message, scopes, user_code, verification_uri"
+    },
+    {
+      "op": "complete_device_login",
+      "version": "3.0.1",
+      "status": "blocked",
+      "reason": "needs a person to sign in in a browser; the live call made without that sign-in returned: No pending device login. Run Start Device Login first."
+    },
+    {
+      "op": "get_auth_code_url",
+      "version": "3.0.1",
+      "status": "pass",
+      "reason": "live call(s) at 3.0.1 returned data (M365 Lab auth code): object with keys: authorization_url, instructions, redirect_uri"
+    },
+    {
+      "op": "complete_auth_login",
+      "version": "3.0.1",
+      "status": "blocked",
+      "reason": "needs a person to sign in in a browser; the live call made without that sign-in returned: No pending auth-code login. Run Get Auth Code URL first."
+    }
+  ],
+  "branches": [
+    {
+      "playbook": "Graph Batch - Directory Lookups",
+      "case": "upn_a=test user, upn_b=test user",
+      "status": "pass",
+      "run_pk": "499990",
+      "branch": "Mark All Found",
+      "reason": "finished; branch taken: Mark All Found"
+    },
+    {
+      "playbook": "Graph Batch - Directory Lookups",
+      "case": "upn_a=test user, upn_b=missing user",
+      "status": "pass",
+      "run_pk": "499991",
+      "branch": "Mark Partial",
+      "reason": "finished; branch taken: Mark Partial"
+    },
+    {
+      "playbook": "Graph User Enrichment",
+      "case": "upn=test user",
+      "status": "pass",
+      "run_pk": "499992",
+      "branch": "Mark Found With Manager",
+      "reason": "finished; branch taken: Mark Found With Manager"
+    },
+    {
+      "playbook": "Graph User Enrichment",
+      "case": "upn=missing user",
+      "status": "pass",
+      "run_pk": "499993",
+      "branch": "Mark Not Found",
+      "reason": "finished; branch taken: Mark Not Found"
+    },
+    {
+      "playbook": "Graph User Enrichment",
+      "case": "upn=test user, select_fields=malformed $select",
+      "status": "pass",
+      "run_pk": "499994",
+      "branch": "Mark Error",
+      "reason": "finished; branch taken: Mark Error"
+    },
+    {
+      "playbook": "Graph Paginated User Listing",
+      "case": "name_prefix=prefix of test user's name, max_pages=2",
+      "status": "pass",
+      "run_pk": "499995",
+      "branch": "Mark Listed",
+      "reason": "finished; branch taken: Mark Listed"
+    },
+    {
+      "playbook": "Graph Paginated User Listing",
+      "case": "name_prefix=prefix matching no user, max_pages=2",
+      "status": "pass",
+      "run_pk": "499996",
+      "branch": "Mark No Matches",
+      "reason": "finished; branch taken: Mark No Matches"
+    },
+    {
+      "playbook": "Graph Paginated User Listing",
+      "case": "name_prefix=empty, max_pages=2",
+      "status": "fail",
+      "run_pk": "499997",
+      "branch": null,
+      "reason": "status failed at step Paged Listing: Graph rejects startswith(displayName,'') with HTTP 400 Request_UnsupportedQuery, so an empty Name Prefix cannot list every user as the playbook description says"
+    }
+  ]
+}
