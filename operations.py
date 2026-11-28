@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from .auth import GraphAuth
 from .connections import ConnectorError, GraphClient, json_object
 
@@ -32,6 +34,11 @@ def execute_graph_request(config, params, connector_info=None, **_):
         max_pages=_int_param(params.get('max_pages'), 10),
         download=_bool_param(params.get('download')),
     )
+
+
+def execute_api_request(config, params, connector_info=None, **_):
+    """Generic pass-through (the name new playbooks use); same behaviour as execute_graph_request."""
+    return execute_graph_request(config, params, connector_info=connector_info)
 
 
 def graph_batch(config, params, connector_info=None, **_):
@@ -109,6 +116,7 @@ def _int_param(value, default):
 operations = {
     'health_check': health_check,
     'execute_graph_request': execute_graph_request,
+    'execute_api_request': execute_api_request,
     'graph_batch': graph_batch,
     'start_device_login': start_device_login,
     'complete_device_login': complete_device_login,

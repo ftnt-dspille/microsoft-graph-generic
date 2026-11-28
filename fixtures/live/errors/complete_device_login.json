@@ -1,0 +1,6 @@
+{
+  "op": "complete_device_login",
+  "source": "live",
+  "config": "M365 Lab device code",
+  "error": "No pending device login. Run Start Device Login first."
+}

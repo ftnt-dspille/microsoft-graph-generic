@@ -1,0 +1,9 @@
+{
+  "status_code": 200,
+  "response": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#sites(id,displayName,webUrl)/$entity",
+    "id": "contoso.sharepoint.com,0f5ce9d1-bff2-5d85-ba61-4c3a63ffa1ce,d54dc200-6a32-5521-ac02-21e1eef2719e",
+    "webUrl": "https://contoso.sharepoint.com",
+    "displayName": "Communication site"
+  }
+}

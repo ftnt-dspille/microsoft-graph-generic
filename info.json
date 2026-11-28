@@ -1,7 +1,7 @@
 {
   "name": "microsoft-graph-generic-v2",
   "label": "Microsoft Graph (Generic) v2",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Generic Microsoft Graph connector. Calls any endpoint of the Microsoft Graph REST API with any HTTP method, follows @odata.nextLink pagination, submits $batch request groups, and downloads binary content as base64 - so every Graph surface (users, groups, mail, Teams, Sentinel, Intune, security alerts, whatever your tenant grants) is reachable without connector updates. Authentication supports five methods through MSAL: client secret, client certificate (PEM private key with thumbprint or public certificate, including Subject Name/Issuer), device code (two operations: start, sign in at microsoft.com/devicelogin, complete), authorization code with PKCE for delegated access (two operations: get the sign-in URL, complete with the redirected URL), and Azure managed identity (system- or user-assigned) for FortiSOAR on an Azure VM or Arc server. Delegated tokens persist in the connector configuration between playbook runs. Auth methods that need no user (secret, certificate, managed identity) use app permissions; device code and authorization code act on behalf of the signed-in user.",
   "publisher": "Fortinet",
   "category": "Utilities",
@@ -245,6 +245,135 @@
       "description": "Calls any Microsoft Graph endpoint with any HTTP method. The URL is a Graph path such as /v1.0/users or me/sendMail (a full URL is refused so the token only ever goes to the configured Graph host). Optionally follows @odata.nextLink to collect every page, or downloads a binary response as base64.",
       "enabled": true,
       "annotation": "execute_graph_request",
+      "category": "miscellaneous",
+      "parameters": [
+        {
+          "title": "URL",
+          "type": "text",
+          "name": "url",
+          "placeholder": "e.g. /v1.0/users",
+          "description": "Graph path, with or without a leading version segment (/v1.0/users, /beta/..., users).",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Method",
+          "type": "select",
+          "name": "method",
+          "description": "HTTP method. Defaults to GET.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ],
+          "value": "GET"
+        },
+        {
+          "title": "Query Parameters",
+          "type": "json",
+          "name": "query_params",
+          "description": "(Optional) JSON object of query string parameters, for example {\"$select\": \"displayName,mail\", \"$top\": 25}.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Request Body",
+          "type": "json",
+          "name": "request_body",
+          "description": "(Optional) JSON body sent with POST, PUT and PATCH. Non-JSON text is sent as plain text.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Extra Headers",
+          "type": "json",
+          "name": "extra_headers",
+          "description": "(Optional) JSON object of extra request headers, for example {\"ConsistencyLevel\": \"eventual\"} for advanced queries.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Paginate",
+          "type": "checkbox",
+          "name": "paginate",
+          "description": "Follow @odata.nextLink and merge every page's value array into one items list. GET requests only.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": false
+        },
+        {
+          "title": "Max Pages",
+          "type": "integer",
+          "name": "max_pages",
+          "description": "(Optional, with Paginate) Stop after this many pages. Default 10, at most 100.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Download",
+          "type": "checkbox",
+          "name": "download",
+          "description": "Return a binary GET response as base64 content (content_base64, content_type, size), for example a file or photo.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": false
+        },
+        {
+          "title": "API Version",
+          "type": "select",
+          "name": "api_version",
+          "description": "(Optional) Override the configured API version for this request.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "v1.0",
+            "beta"
+          ]
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "response": {
+            "type": "object"
+          },
+          "items": {
+            "type": "array"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "content_base64": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "title": "Execute API Request",
+      "description": "Generic pass-through for any Microsoft Graph endpoint, using the connector's own auth. Same behaviour as Execute Graph Request (the name used by earlier playbooks); use this name in new playbooks.",
+      "enabled": true,
+      "annotation": "execute_api_request",
       "category": "miscellaneous",
       "parameters": [
         {

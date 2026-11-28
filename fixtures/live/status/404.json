@@ -1,0 +1,7 @@
+{
+  "status": "404",
+  "op": "execute_api_request",
+  "source": "live",
+  "config": "M365 Lab client secret",
+  "error": "GET /v1.0/users/user@contoso.example returned HTTP 404 Request_ResourceNotFound: Resource 'user@contoso.example' does not exist or one of its queried reference-property objects are not present."
+}

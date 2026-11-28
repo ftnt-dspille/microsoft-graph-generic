@@ -1,0 +1,6 @@
+{
+  "op": "execute_graph_request",
+  "source": "live",
+  "config": "M365 Lab client secret",
+  "error": "GET /v1.0/users?$filter=bogus(( returned HTTP 400 BadRequest: Invalid filter clause: Expression expected at position 7 in 'bogus(('."
+}

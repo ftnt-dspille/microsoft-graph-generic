@@ -346,3 +346,40 @@ def test_persist_calls_the_platform_writer(config, connector_info, monkeypatch):
     assert version == '2.0.0'
     assert config_id == 'cfg-123'
     assert saved['msal_token_cache'] == '{}'
+
+
+# --- execute_api_request (generic pass-through) and body handling ------------
+
+def test_execute_api_request_is_the_generic_get(config, fake):
+    from msgraph_generic.operations import execute_api_request
+    result = execute_api_request(config, {'url': '/v1.0/users?$top=2', 'method': 'GET'})
+    assert result['status_code'] == 200
+    assert result['response']['value'][0]['displayName'] == 'Alice'
+
+
+def test_execute_api_request_matches_execute_graph_request(config, fake):
+    from msgraph_generic.operations import execute_api_request, execute_graph_request
+    params = {'url': '/v1.0/users?$top=2', 'method': 'GET'}
+    assert execute_api_request(config, params) == execute_graph_request(config, params)
+
+
+def test_execute_api_request_post_body(config, fake):
+    from msgraph_generic.operations import execute_api_request
+    result = execute_api_request(config, {'url': '/v1.0/me/sendMail', 'method': 'POST',
+                                          'request_body': {'message': {'subject': 'hi'}}})
+    assert result['response']['echo'] == {'message': {'subject': 'hi'}}
+
+
+def test_json_string_body_is_parsed(config, fake):
+    """A playbook variable arrives as text: it must be sent as JSON, not as a plain string."""
+    from msgraph_generic.operations import execute_api_request
+    result = execute_api_request(config, {'url': '/v1.0/me/sendMail', 'method': 'POST',
+                                          'request_body': '{"message": {"subject": "from text"}}'})
+    assert result['response']['echo'] == {'message': {'subject': 'from text'}}
+
+
+def test_plain_text_body_passes_through(config, fake):
+    from msgraph_generic.operations import execute_api_request
+    result = execute_api_request(config, {'url': '/v1.0/me/sendMail', 'method': 'POST',
+                                          'request_body': 'not json at all'})
+    assert result['response']['echo'] == 'not json at all'

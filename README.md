@@ -17,6 +17,9 @@ it reachable from playbooks without connector updates:
   parameters, extra headers. **Paginate** follows `@odata.nextLink` and merges
   every page's `value` array into one `items` list (bounded by Max Pages, at
   most 100). **Download** returns a binary GET response as base64.
+- **Execute API Request** (`execute_api_request`): the same generic pass-through
+  under the name new playbooks should use. `execute_graph_request` stays so
+  existing playbooks keep working.
 - **Graph Batch** (`graph_batch`): up to 20 requests in one $batch POST;
   returns every individual response plus the failed ids.
 
@@ -59,7 +62,13 @@ valid Graph token can read.
 
 ```
 pytest tests/test_offline.py     # loopback TLS fake AAD + fake Graph, no network
+pytest tests                     # adds the coverage gate (models, mocks, error mocks, offline calls)
 ```
+
+Mocks live in `fixtures/live/` (captured from a FortiSOAR box with
+`tools/capture_graph_generic.py`, sanitised, error text kept verbatim). The
+operations that a person has to complete in a browser or device sign-in, and
+the HTTP 429 mock, are synthetic and listed in `fixtures/registry.py`.
 
 The suite runs the real MSAL library against a loopback TLS server playing
 both the authority (tenant discovery, device code endpoint, token endpoint

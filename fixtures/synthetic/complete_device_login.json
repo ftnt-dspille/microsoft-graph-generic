@@ -1,0 +1,6 @@
+{
+  "signed_in": true,
+  "username": "user@contoso.example",
+  "scopes": "openid profile offline_access https://graph.microsoft.com/.default",
+  "expires_on": 1900000000
+}

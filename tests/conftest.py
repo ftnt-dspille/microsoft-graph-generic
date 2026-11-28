@@ -164,7 +164,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def _json(self):
         length = int(self.headers.get('Content-Length') or 0)
-        return json.loads(self.rfile.read(length)) if length else {}
+        raw = self.rfile.read(length) if length else b''
+        if not raw:
+            return {}
+        try:
+            return json.loads(raw)
+        except ValueError:  # plain-text bodies echo back as text
+            return raw.decode('utf-8', 'replace')
 
     def do_GET(self):
         path = urlparse(self.path).path

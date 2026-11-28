@@ -1,0 +1,6 @@
+{
+  "op": "start_device_login",
+  "source": "live",
+  "config": "M365 Lab client secret",
+  "error": "Start Device Login applies when Auth Method is Device Code (configured: Client Secret)"
+}

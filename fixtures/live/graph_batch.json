@@ -1,0 +1,45 @@
+{
+  "status_code": 200,
+  "responses": [
+    {
+      "id": "1",
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-cache",
+        "x-ms-resource-unit": "1",
+        "OData-Version": "4.0",
+        "Content-Type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8"
+      },
+      "body": {
+        "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#organization(displayName)",
+        "value": [
+          {
+            "displayName": "CSE FortiSOAR"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-cache",
+        "x-ms-resource-unit": "1",
+        "OData-Version": "4.0",
+        "Content-Type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8"
+      },
+      "body": {
+        "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#domains(id,isDefault)",
+        "value": [
+          {
+            "id": "redacted",
+            "isDefault": true
+          }
+        ]
+      }
+    }
+  ],
+  "total": 2,
+  "failed_count": 0,
+  "failed_ids": []
+}

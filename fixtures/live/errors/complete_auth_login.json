@@ -1,0 +1,6 @@
+{
+  "op": "complete_auth_login",
+  "source": "live",
+  "config": "M365 Lab auth code",
+  "error": "No pending auth-code login. Run Get Auth Code URL first."
+}

@@ -1,0 +1,9 @@
+{
+  "user_code": "E58NLSYJF",
+  "verification_uri": "https://login.microsoft.com/device",
+  "expires_in": 900,
+  "message": "To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code E58NLSYJF to authenticate.",
+  "scopes": [
+    "https://graph.microsoft.com/.default"
+  ]
+}

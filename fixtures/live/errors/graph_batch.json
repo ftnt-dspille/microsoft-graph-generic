@@ -1,0 +1,6 @@
+{
+  "op": "graph_batch",
+  "source": "live",
+  "config": "M365 Lab client secret",
+  "error": "Request 0: batch URLs must be relative (for example /users)"
+}

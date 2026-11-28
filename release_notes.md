@@ -1,5 +1,12 @@
 # Release notes
 
+## 3.0.0
+
+- Operation Execute API Request (`execute_api_request`): the generic Graph pass-through under the name the v2 connectors use. Same behaviour as Execute Graph Request, which stays for existing playbooks.
+- Pydantic input and output models for all eight operations (`typed/models.py`). Live-captured sanitised mocks for six operations and the status classes 400, 401, 403 and 404; synthetic mocks (labelled in `fixtures/registry.py`) for the two device and browser sign-in completions and for HTTP 429.
+- Offline coverage gate (`tests/test_operation_coverage.py`): every operation needs models, a mock that validates, an error mock and an offline test.
+- Fix: a JSON string request body (for example from a playbook variable) raised NameError in `operations.py`; it is parsed as JSON now.
+
 ## 2.0.0
 
 - Renamed the connector to `microsoft-graph-generic-v2` (label "Microsoft Graph (Generic) v2"). It was `microsoft-graph-generic`. Install `microsoft-graph-generic-v2` alongside `microsoft-graph-generic`: this is a separate connector, not an upgrade in place, and `microsoft-graph-generic` and its configurations are left as they are.

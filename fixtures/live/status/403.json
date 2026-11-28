@@ -1,0 +1,7 @@
+{
+  "status": "403",
+  "op": "execute_api_request",
+  "source": "live",
+  "config": "M365 Lab client secret",
+  "error": "GET /v1.0/deviceManagement/managedDevices?$top=1 returned HTTP 403 Forbidden: {\r\n  \"_version\": 3,\r\n  \"Message\": \"Application is not authorized to perform this operation. Application must have one of the following scopes: DeviceManagementManagedDevices.Read.All, DeviceManagementManagedDevices.ReadWrite.All - Operation ID (for customer support): 65171a0a-d3d6-5e08-af78-824e18d8e85f - Activity ID: a378d5b0-c67a-5ca4-9dee-c22352871957 - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices?api-version=2025-07-09&$top=1\",\r\n  \"CustomApiErrorPhrase\": \"\",\r\n  \"RetryAfter\": null,\r\n  \"ErrorSourceService\": \"\",\r\n  \"HttpHeaders\": \"{}\"\r\n}"
+}

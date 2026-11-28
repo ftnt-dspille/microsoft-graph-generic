@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "id": "abfcbbb2-798c-5b04-adc9-400599e674f9",
+      "displayName": "Alicia Archer",
+      "userPrincipalName": "redacted"
+    },
+    {
+      "id": "bfcb3400-2195-5776-886c-21f83f6c1481",
+      "displayName": "Bob Bishop",
+      "userPrincipalName": "bob@redacted"
+    },
+    {
+      "id": "b6165452-af30-56aa-8687-5f3a46fbf7d9",
+      "displayName": "Cara Chen",
+      "userPrincipalName": "cara@redacted"
+    },
+    {
+      "id": "e93ad254-d30f-533b-b400-6ca62550f7b2",
+      "displayName": "redacted redacted",
+      "userPrincipalName": "redactedredacted@redacted"
+    }
+  ],
+  "count": 4,
+  "pages": 2
+}

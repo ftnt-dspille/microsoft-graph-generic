@@ -1,0 +1,5 @@
+{
+  "authorization_url": "https://login.microsoftonline.com/redacted/oauth2/v2.0/authorize?client_id=redacted&response_type=code&redirect_uri=http%3A%2F%2Flocalhost&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default+offline_access+openid+profile&state=XvaJmAQPrKdONlZh&code_challenge=nGH2OtK1Xbp_gOAf04Zl91pJTTYGQ60ML0LN9pQJvPU&code_challenge_method=S256&nonce=64e9f93a8f0ca8ff33e6291d36273e0591478b8742c104cc1f63015553e0288f&client_info=1",
+  "redirect_uri": "http://localhost",
+  "instructions": "Open the URL, sign in, and pass the address you were redirected to (including ?code=...) to Complete Auth Login."
+}

@@ -1,0 +1,6 @@
+{
+  "op": "get_auth_code_url",
+  "source": "live",
+  "config": "M365 Lab client secret",
+  "error": "Get Auth Code URL applies when Auth Method is Authorization Code (configured: Client Secret)"
+}
