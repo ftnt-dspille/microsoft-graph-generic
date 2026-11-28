@@ -288,11 +288,7 @@ BRANCHES = [
 
 #: (playbook, case index) -> the reason a run is expected to fail, verified by a direct call of the same
 #: connector step with the same parameters
-KNOWN_FAILURES = {
-    ("Graph Paginated User Listing", 2): "Graph rejects startswith(displayName,'') with HTTP 400 "
-                                         "Request_UnsupportedQuery, so an empty Name Prefix cannot list every "
-                                         "user as the playbook description says",
-}
+KNOWN_FAILURES: dict = {}
 
 
 def _describe(value: str) -> str:

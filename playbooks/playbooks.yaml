@@ -211,13 +211,14 @@ playbooks:
 
   - name: Graph Paginated User Listing
     description: >-
-      Lists users whose display name starts with a prefix, following every
-      @odata.nextLink page (bounded by Max Pages). Outcome listed when at least
+      Lists users whose display name starts with a prefix, or every user when the
+      prefix is empty (no $filter is sent), following every @odata.nextLink page
+      (bounded by Max Pages). Outcome listed when at least
       one user matches, no_matches otherwise. The matched users are kept in
       vars.matched_users for later steps.
 
       Inputs: name_prefix (empty lists every user, up to Max
-      Pages of results), max_pages.
+      Pages of results; a prefix adds startswith on displayName), max_pages.
       Outputs: outcome, matched_count, matched_users.
     is_active: true
     debug: true
@@ -236,14 +237,45 @@ playbooks:
 
       - name: Resolve Inputs
         type: set_variable
-        next: Paged Listing
+        next: Has Prefix
         vars:
           name_prefix: "{{ vars.input.params.name_prefix | default('', true) }}"
           max_pages: "{{ vars.input.params.max_pages | default('2', true) }}"
 
-      - name: Paged Listing
+      - name: Has Prefix
+        type: decision
+        conditions:
+          - display: Prefix given
+            when: "{{ vars.name_prefix | trim != '' }}"
+            next: Paged Listing Prefix
+        default: Paged Listing All
+
+      - name: Paged Listing All
         type: connector
-        next: Listing Result
+        next: Listing Result All
+        connector: microsoft-graph-generic-v2
+        operation: execute_api_request
+        config: M365 Lab client secret
+        params:
+          url: /v1.0/users
+          method: GET
+          query_params:
+            "$select": "id,displayName,userPrincipalName"
+            "$top": "2"
+          paginate: true
+          max_pages: "{{ vars.max_pages }}"
+
+      - name: Listing Result All
+        type: decision
+        conditions:
+          - display: Users matched
+            when: "{{ vars.steps.Paged_Listing_All.data.count | default(0) > 0 }}"
+            next: Mark Listed All
+        default: Mark No Matches
+
+      - name: Paged Listing Prefix
+        type: connector
+        next: Listing Result Prefix
         connector: microsoft-graph-generic-v2
         operation: execute_api_request
         config: M365 Lab client secret
@@ -259,11 +291,11 @@ playbooks:
           extra_headers:
             ConsistencyLevel: eventual
 
-      - name: Listing Result
+      - name: Listing Result Prefix
         type: decision
         conditions:
           - display: Users matched
-            when: "{{ vars.steps.Paged_Listing.data.count | default(0) > 0 }}"
+            when: "{{ vars.steps.Paged_Listing_Prefix.data.count | default(0) > 0 }}"
             next: Mark Listed
         default: Mark No Matches
 
@@ -272,8 +304,16 @@ playbooks:
         next: End Listing
         vars:
           outcome: listed
-          matched_count: "{{ vars.steps.Paged_Listing.data.count }}"
-          matched_users: "{{ vars.steps.Paged_Listing.data.items }}"
+          matched_count: "{{ vars.steps.Paged_Listing_Prefix.data.count }}"
+          matched_users: "{{ vars.steps.Paged_Listing_Prefix.data.items }}"
+
+      - name: Mark Listed All
+        type: set_variable
+        next: End Listing
+        vars:
+          outcome: listed
+          matched_count: "{{ vars.steps.Paged_Listing_All.data.count }}"
+          matched_users: "{{ vars.steps.Paged_Listing_All.data.items }}"
 
       - name: Mark No Matches
         type: set_variable

@@ -56,7 +56,7 @@
       "playbook": "Graph Batch - Directory Lookups",
       "case": "upn_a=test user, upn_b=test user",
       "status": "pass",
-      "run_pk": "499990",
+      "run_pk": "500073",
       "branch": "Mark All Found",
       "reason": "finished; branch taken: Mark All Found"
     },
@@ -64,7 +64,7 @@
       "playbook": "Graph Batch - Directory Lookups",
       "case": "upn_a=test user, upn_b=missing user",
       "status": "pass",
-      "run_pk": "499991",
+      "run_pk": "500075",
       "branch": "Mark Partial",
       "reason": "finished; branch taken: Mark Partial"
     },
@@ -72,7 +72,7 @@
       "playbook": "Graph User Enrichment",
       "case": "upn=test user",
       "status": "pass",
-      "run_pk": "499992",
+      "run_pk": "500076",
       "branch": "Mark Found With Manager",
       "reason": "finished; branch taken: Mark Found With Manager"
     },
@@ -80,7 +80,7 @@
       "playbook": "Graph User Enrichment",
       "case": "upn=missing user",
       "status": "pass",
-      "run_pk": "499993",
+      "run_pk": "500077",
       "branch": "Mark Not Found",
       "reason": "finished; branch taken: Mark Not Found"
     },
@@ -88,7 +88,7 @@
       "playbook": "Graph User Enrichment",
       "case": "upn=test user, select_fields=malformed $select",
       "status": "pass",
-      "run_pk": "499994",
+      "run_pk": "500079",
       "branch": "Mark Error",
       "reason": "finished; branch taken: Mark Error"
     },
@@ -96,7 +96,7 @@
       "playbook": "Graph Paginated User Listing",
       "case": "name_prefix=prefix of test user's name, max_pages=2",
       "status": "pass",
-      "run_pk": "499995",
+      "run_pk": "500081",
       "branch": "Mark Listed",
       "reason": "finished; branch taken: Mark Listed"
     },
@@ -104,17 +104,17 @@
       "playbook": "Graph Paginated User Listing",
       "case": "name_prefix=prefix matching no user, max_pages=2",
       "status": "pass",
-      "run_pk": "499996",
+      "run_pk": "500082",
       "branch": "Mark No Matches",
       "reason": "finished; branch taken: Mark No Matches"
     },
     {
       "playbook": "Graph Paginated User Listing",
       "case": "name_prefix=empty, max_pages=2",
-      "status": "fail",
-      "run_pk": "499997",
-      "branch": null,
-      "reason": "status failed at step Paged Listing: Graph rejects startswith(displayName,'') with HTTP 400 Request_UnsupportedQuery, so an empty Name Prefix cannot list every user as the playbook description says"
+      "status": "pass",
+      "run_pk": "500083",
+      "branch": "Mark Listed All",
+      "reason": "finished; branch taken: Mark Listed All"
     }
   ]
 }
