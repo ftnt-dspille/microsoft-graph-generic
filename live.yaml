@@ -1,0 +1,120 @@
+# Live test for microsoft-graph-generic-v2, run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`). Credentials stay in the box's configurations.
+# The user UPNs come from scratch/seed.json (make seed), never from this file.
+connector: microsoft-graph-generic-v2
+config: "M365 Lab client secret"
+playbooks:
+  source: playbooks/playbooks.yaml
+  fsrpb_db: .cache/fsr_reference.db
+ops:
+  - op: health_check
+    note: "token and $metadata"
+  - op: execute_graph_request
+    id: execute_graph_request_users
+    params: {url: /v1.0/users, method: GET, query_params: {"$top": "3", "$select": "id,displayName"}, paginate: true, max_pages: 2}
+    note: "paginated list"
+  - op: execute_graph_request
+    id: execute_graph_request_user
+    params: {url: "/v1.0/users/${seed:test_user_upn}", method: GET, query_params: {"$select": "id,displayName,userPrincipalName"}}
+  - op: execute_api_request
+    id: execute_api_request_sites_root
+    params: {url: /v1.0/sites/root, method: GET, query_params: {"$select": "id,displayName,webUrl"}}
+  - op: graph_batch
+    id: graph_batch_lookup
+    params:
+      requests:
+        - {id: org, method: GET, url: "/organization?$select=displayName"}
+        - {id: user, method: GET, url: "/users/${seed:test_user_upn}?$select=id"}
+    note: "two sub-requests in one $batch"
+  - op: start_device_login
+    config: "M365 Lab device code"
+    note: "delegated config; starts a pending device code only"
+  - op: get_auth_code_url
+    config: "M365 Lab auth code"
+    note: "delegated config; builds the sign-in URL only"
+  - op: execute_graph_request
+    id: execute_graph_request_user_missing
+    params: {url: "/v1.0/users/${seed:missing_user_upn}", method: GET}
+    expect: error
+    expect_error: "404"
+    note: "404 is an expected refusal"
+  - op: execute_graph_request
+    id: execute_graph_request_bad_filter
+    params: {url: /v1.0/users, method: GET, query_params: {"$filter": "bogus(("}}
+    expect: error
+    expect_error: "400"
+    note: "400 is an expected refusal"
+  - op: execute_api_request
+    id: execute_api_request_forbidden
+    params: {url: /v1.0/deviceManagement/managedDevices, method: GET, query_params: {"$top": "1"}}
+    expect: error
+    expect_error: "403"
+    note: "403 without the application role is an expected refusal"
+  - op: graph_batch
+    id: graph_batch_full_url
+    params: {requests: [{id: bad, method: GET, url: "https://graph.microsoft.com/v1.0/users"}]}
+    expect: error
+    expect_error: "relative"
+    note: "batch URLs must be relative: refused by design"
+  - op: health_check
+    id: health_check_bad_secret
+    config: "M365 Lab bad secret (capture)"
+    expect: error
+    expect_error: "invalid_client"
+    note: "401 under a configuration with a wrong client secret"
+branches:
+  - name: batch_all_found
+    playbook: "Graph Batch - Directory Lookups"
+    collection: "Sample - Microsoft Graph (Generic) v2 - 3.0.0"
+    env: {upn_a: "${seed:test_user_upn}", upn_b: "${seed:test_user_upn}"}
+    expect_step: "Mark All Found"
+    expect_outcome: all_found
+  - name: batch_partial
+    playbook: "Graph Batch - Directory Lookups"
+    collection: "Sample - Microsoft Graph (Generic) v2 - 3.0.0"
+    env: {upn_a: "${seed:test_user_upn}", upn_b: "${seed:missing_user_upn}"}
+    expect_step: "Mark Partial"
+    expect_outcome: partial
+  - name: enrichment_found_with_manager
+    playbook: "Graph User Enrichment"
+    collection: "Sample - Microsoft Graph (Generic) v2 - 3.0.0"
+    env: {upn: "${seed:test_user_upn}"}
+    expect_step: "Mark Found With Manager"
+    expect_outcome: found_with_manager
+  - name: enrichment_not_found
+    playbook: "Graph User Enrichment"
+    collection: "Sample - Microsoft Graph (Generic) v2 - 3.0.0"
+    env: {upn: "${seed:missing_user_upn}"}
+    expect_step: "Mark Not Found"
+    expect_outcome: not_found
+  - name: enrichment_malformed_select
+    playbook: "Graph User Enrichment"
+    collection: "Sample - Microsoft Graph (Generic) v2 - 3.0.0"
+    env: {upn: "${seed:test_user_upn}", select_fields: "id,("}
+    expect_step: "Mark Error"
+    expect_outcome: error
+  - name: listing_prefix_matches
+    playbook: "Graph Paginated User Listing"
+    collection: "Sample - Microsoft Graph (Generic) v2 - 3.0.0"
+    env: {name_prefix: "${seed:test_user_name_prefix}", max_pages: "2"}
+    expect_step: "Mark Listed"
+    expect_outcome: listed
+  - name: listing_prefix_no_match
+    playbook: "Graph Paginated User Listing"
+    collection: "Sample - Microsoft Graph (Generic) v2 - 3.0.0"
+    env: {name_prefix: "zz-no-such-prefix", max_pages: "2"}
+    expect_step: "Mark No Matches"
+    expect_outcome: no_matches
+  - name: listing_empty_prefix
+    playbook: "Graph Paginated User Listing"
+    collection: "Sample - Microsoft Graph (Generic) v2 - 3.0.0"
+    env: {name_prefix: "", max_pages: "2"}
+    expect_step: "Mark Listed All"
+    expect_outcome: listed_all
+not_live_testable:
+  - item: "complete_device_login and complete_auth_login"
+    reason: "need a person to sign in in a browser; the delegated flows are covered by the offline suite (MSAL against a loopback authority)"
+  - item: "HTTP 429 from Graph"
+    reason: "throttling cannot be provoked on demand; the 429 mock is synthetic and listed in fixtures/registry.py"
+  - item: "Graph User Enrichment: Mark Found No Manager"
+    reason: "needs a scratch user without a manager, created and removed through microsoft-entra-id-v2; the harness has no cross-connector setup. The earlier manual run is in the git history of docs/live-record.json"

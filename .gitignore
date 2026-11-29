@@ -4,3 +4,7 @@ __pycache__/
 dist/
 tests/.env
 .pytest_cache/
+scratch/
+.cache/
+.venv/
+.coverage

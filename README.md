@@ -108,3 +108,15 @@ caches.
 8. Known limits: the device-code and authorization-code methods need an interactive sign-in and are
    covered by the offline suite only. The 429 mock is synthetic. The "Mark Found No Manager" branch has
    no live run on record, so run it on your box before relying on it.
+
+### Make targets
+
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No network.
+- `make seed`: writes `scratch/seed.json` (the test and missing user UPNs and a name prefix) from the local
+  params file (`LIVE_PARAMS`). Nothing is created in the tenant.
+- `make warm INSTANCE=<alias>`: writes `.cache/fsr_reference.db`, the box's catalog copy that `fsrpb` needs to
+  compile the playbooks. Run it once per box.
+- `make live INSTANCE=<alias>`: installs the staged connector if the box does not serve it yet, compiles
+  `playbooks/playbooks.yaml`, deploys the collection, and runs every operation and branch in `live.yaml`.
+  Writes `docs/live-record.json`. Add `LIVE_ENV=<envrun file>` to load credentials through `envrun`, and
+  `PYFSR="-e /path/to/pyfsr"` for a local pyfsr build with the live harness; the box alias is the pyfsr registry name.
