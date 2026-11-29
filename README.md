@@ -84,3 +84,27 @@ configuration, pagination, batch validation, download, and the URL guards.
 (single top-level `microsoft-graph-generic-v2/` directory). Prefers git-tracked
 files, falls back to the working tree excluding tests / scripts / dist /
 caches.
+
+## Setting up a test environment
+
+1. Tenant: any Microsoft Entra tenant. The lab used a Microsoft 365 E5 trial tenant with three test
+   users (`user@example.com` style UPNs in your own env file, never in tracked files).
+2. Entra ID > App registrations > New registration (single tenant). Name it for the lab, for example
+   `graph-generic-lab`.
+3. Certificates & secrets > New client secret. Copy the value into your gitignored env file only.
+4. API permissions > Microsoft Graph > Application permissions. The connector itself needs none; add
+   the roles for the endpoints you call. The lab captures and the branch "Mark Found No Manager" read
+   users and their managers, so they need `User.Read.All`. Click Grant admin consent. A 403 from Graph
+   names the missing role, so add roles from that message rather than guessing.
+5. Configure the connector: Authentication Method `Client Secret`, Tenant ID, Client ID, Client
+   Secret, API Version `v1.0`, Verify SSL on. Run Health Check. It reads `/$metadata`, which any valid
+   token can read.
+6. Offline tests, from the repository root: `python3 -m venv .venv`, then
+   `.venv/bin/pip install -r requirements.txt pytest`, then `.venv/bin/python -m pytest tests`. The suite
+   runs the real MSAL library against a loopback TLS fake of the authority and Graph; no network is used.
+7. Live captures: `tools/capture_graph_generic.py` runs each operation through the installed connector
+   on the box (`config`, then `capture`, then `install-verify`). Credentials come from the environment,
+   for example through `envrun <env-file> -- python tools/capture_graph_generic.py capture`.
+8. Known limits: the device-code and authorization-code methods need an interactive sign-in and are
+   covered by the offline suite only. The 429 mock is synthetic. The "Mark Found No Manager" branch has
+   no live run on record, so run it on your box before relying on it.
