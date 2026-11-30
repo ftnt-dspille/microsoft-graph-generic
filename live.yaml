@@ -36,32 +36,55 @@ ops:
     id: execute_graph_request_user_missing
     params: {url: "/v1.0/users/${seed:missing_user_upn}", method: GET}
     expect: error
-    expect_error: "404"
-    note: "404 is an expected refusal"
+    expect_error: {status: 400, code: Request_ResourceNotFound, contains: "returned HTTP 404"}
+    note: "Graph 404 (Request_ResourceNotFound); FortiSOAR reports the wrapper as HTTP 400"
   - op: execute_graph_request
     id: execute_graph_request_bad_filter
     params: {url: /v1.0/users, method: GET, query_params: {"$filter": "bogus(("}}
     expect: error
-    expect_error: "400"
-    note: "400 is an expected refusal"
+    expect_error: {status: 400, contains: "Invalid filter clause"}
+    note: "Graph 400: the filter is not valid OData"
   - op: execute_api_request
     id: execute_api_request_forbidden
     params: {url: /beta/admin/serviceAnnouncement/healthOverviews, method: GET}
     expect: error
-    expect_error: "403"
-    note: "403 without the application role is an expected refusal"
+    expect_error: {status: 400, contains: "returned HTTP 403"}
+    note: "Graph 403 without the application role; FortiSOAR reports the wrapper as HTTP 400"
   - op: graph_batch
     id: graph_batch_full_url
     params: {requests: [{id: bad, method: GET, url: "https://graph.microsoft.com/v1.0/users"}]}
     expect: error
-    expect_error: "relative"
+    expect_error: {status: 400, contains: "batch URLs must be relative"}
     note: "batch URLs must be relative: refused by design"
+  - op: complete_device_login
+    id: complete_device_login_before_sign_in
+    config: "M365 Lab device code"
+    params: {wait_seconds: 0}
+    expect: error
+    expect_error: {status: 400, contains: "No pending device login"}
+    transport_retries: 0
+    note: "no sign-in pending: refused at once; the sign-in itself needs a person"
+  - op: complete_auth_login
+    id: complete_auth_login_without_code_url
+    config: "M365 Lab auth code"
+    params: {redirected_url: "https://localhost/?code=zz&state=zz"}
+    expect: error
+    expect_error: {status: 400, contains: "No pending auth-code login"}
+    transport_retries: 0
+    note: "no sign-in URL was built in this configuration: refused before any token exchange"
   - op: health_check
     id: health_check_bad_secret
-    config: "M365 Lab bad secret (capture)"
+    config: "Microsoft Graph (Generic) v2 Bad Secret (lab)"
     expect: error
-    expect_error: "invalid_client"
-    note: "401 under a configuration with a wrong client secret"
+    expect_error: {status: 400, code: AADSTS7000215, contains: "invalid_client"}
+    note: "wrong client secret: Entra refuses it (AADSTS7000215); FortiSOAR reports the wrapper as HTTP 400"
+  - op: execute_graph_request
+    id: execute_graph_request_users_bad_secret
+    config: "Microsoft Graph (Generic) v2 Bad Secret (lab)"
+    params: {url: /v1.0/users, method: GET, query_params: {"$top": "1"}}
+    expect: error
+    expect_error: {status: 400, code: AADSTS7000215, contains: "invalid_client"}
+    note: "a representative read under the wrong secret"
 branches:
   - name: batch_all_found
     playbook: "Graph Batch - Directory Lookups"
@@ -81,12 +104,39 @@ branches:
     env: {upn: "${seed:test_user_upn}"}
     expect_step: "Mark Found With Manager"
     expect_outcome: found_with_manager
+    expect_not_steps: ["Mark Found No Manager"]
   - name: enrichment_not_found
     playbook: "Graph User Enrichment"
     collection: "Sample - Microsoft Graph (Generic) v2 - 3.0.0"
     env: {upn: "${seed:missing_user_upn}"}
     expect_step: "Mark Not Found"
     expect_outcome: not_found
+  - name: enrichment_found_no_manager
+    playbook: "Graph User Enrichment"
+    collection: "Sample - Microsoft Graph (Generic) v2 - 3.0.0"
+    before:
+      - op: execute_graph_request
+        id: create_scratch_user
+        params:
+          url: /v1.0/users
+          method: POST
+          request_body: {accountEnabled: true, displayName: "SOC Scratch No Manager", mailNickname: "soc-scratch-nomgr", userPrincipalName: "${seed:scratch_user_upn}", passwordProfile: {password: "${M365_TEST_PASSWORD}", forceChangePasswordNextSignIn: false}}
+        transport_retries: 0
+        save: {scratch_id: response.id, scratch_upn: response.userPrincipalName}
+      - op: execute_graph_request
+        id: wait_for_scratch_user
+        params: {url: "/v1.0/users/${saved:scratch_upn}", method: GET, query_params: {"$select": "id"}}
+        delay_seconds: 30
+        retry_seconds: 60
+    env: {upn: "${saved:scratch_upn}"}
+    expect_step: "Mark Found No Manager"
+    expect_outcome: found_no_manager
+    expect_not_steps: ["Mark Found With Manager"]
+    after:
+      - op: execute_graph_request
+        id: delete_scratch_user
+        params: {url: "/v1.0/users/${saved:scratch_id}", method: DELETE}
+        transport_retries: 0
   - name: enrichment_malformed_select
     playbook: "Graph User Enrichment"
     collection: "Sample - Microsoft Graph (Generic) v2 - 3.0.0"
@@ -112,9 +162,7 @@ branches:
     expect_step: "Mark Listed All"
     expect_outcome: listed_all
 not_live_testable:
-  - item: "complete_device_login and complete_auth_login"
-    reason: "need a person to sign in in a browser; the delegated flows are covered by the offline suite (MSAL against a loopback authority)"
+  - item: "complete_device_login and complete_auth_login: a completed sign-in"
+    reason: "needs a person to sign in in a browser (human sign-in); the refusals before sign-in are live ops, and the completed flow is covered by the offline suite (MSAL against a loopback authority)"
   - item: "HTTP 429 from Graph"
     reason: "throttling cannot be provoked on demand; the 429 mock is synthetic and listed in fixtures/registry.py"
-  - item: "Graph User Enrichment: Mark Found No Manager"
-    reason: "needs a scratch user without a manager, created and removed through microsoft-entra-id-v2; the harness has no cross-connector setup. The earlier manual run is in the git history of docs/live-record.json"

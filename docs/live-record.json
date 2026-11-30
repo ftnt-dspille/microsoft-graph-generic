@@ -1,7 +1,7 @@
 {
   "connector": "microsoft-graph-generic-v2",
   "version": "3.0.1",
-  "ops_total": 12,
+  "ops_total": 18,
   "ops": [
     {
       "op": "health_check",
@@ -60,25 +60,31 @@
       "op": "execute_graph_request",
       "version": "3.0.1",
       "status": "expected-error",
-      "note": "404 is an expected refusal",
+      "note": "Graph 404 (Request_ResourceNotFound); FortiSOAR reports the wrapper as HTTP 400",
       "ref": "op:8",
-      "id": "execute_graph_request_user_missing"
+      "id": "execute_graph_request_user_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 Request_ResourceNotFound APIError: GET /v1.0/users/<email> returned HTTP 404 : Resource '<email>' does not exist or one of its queried reference-property objects are not present. Connector :: microsoft-graph-generic-v2V3.0.1"
     },
     {
       "op": "execute_graph_request",
       "version": "3.0.1",
       "status": "expected-error",
-      "note": "400 is an expected refusal",
+      "note": "Graph 400: the filter is not valid OData",
       "ref": "op:9",
-      "id": "execute_graph_request_bad_filter"
+      "id": "execute_graph_request_bad_filter",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: GET /v1.0/users returned HTTP 400 BadRequest: Invalid filter clause: Expression expected at position 7 in 'bogus(('. Connector :: microsoft-graph-generic-v2V3.0.1"
     },
     {
       "op": "execute_api_request",
       "version": "3.0.1",
       "status": "expected-error",
-      "note": "403 without the application role is an expected refusal",
+      "note": "Graph 403 without the application role; FortiSOAR reports the wrapper as HTTP 400",
       "ref": "op:10",
-      "id": "execute_api_request_forbidden"
+      "id": "execute_api_request_forbidden",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: GET /<token> returned HTTP 403 UnknownError: Connector :: microsoft-graph-generic-v2V3.0.1"
     },
     {
       "op": "graph_batch",
@@ -86,16 +92,73 @@
       "status": "expected-error",
       "note": "batch URLs must be relative: refused by design",
       "ref": "op:11",
-      "id": "graph_batch_full_url"
+      "id": "graph_batch_full_url",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Request 0: batch URLs must be relative (for example /users) Connector :: microsoft-graph-generic-v2V3.0.1"
+    },
+    {
+      "op": "complete_device_login",
+      "version": "3.0.1",
+      "status": "expected-error",
+      "note": "no sign-in pending: refused at once; the sign-in itself needs a person",
+      "ref": "op:12",
+      "id": "complete_device_login_before_sign_in",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: No pending device login. Run Start Device Login first. Connector :: microsoft-graph-generic-v2V3.0.1"
+    },
+    {
+      "op": "complete_auth_login",
+      "version": "3.0.1",
+      "status": "expected-error",
+      "note": "no sign-in URL was built in this configuration: refused before any token exchange",
+      "ref": "op:13",
+      "id": "complete_auth_login_without_code_url",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: No pending auth-code login. Run Get Auth Code URL first. Connector :: microsoft-graph-generic-v2V3.0.1"
     },
     {
       "op": "health_check",
       "version": "3.0.1",
-      "status": "needs-provisioning",
-      "note": "401 under a configuration with a wrong client secret",
-      "ref": "op:12",
+      "status": "expected-error",
+      "note": "wrong client secret: Entra refuses it (AADSTS7000215); FortiSOAR reports the wrapper as HTTP 400",
+      "ref": "op:14",
       "id": "health_check_bad_secret",
-      "reason": "configuration 'M365 Lab bad secret (capture)' is not on the box"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Authentication failed (invalid_client): AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a..."
+    },
+    {
+      "op": "execute_graph_request",
+      "version": "3.0.1",
+      "status": "expected-error",
+      "note": "a representative read under the wrong secret",
+      "ref": "op:15",
+      "id": "execute_graph_request_users_bad_secret",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Authentication failed (invalid_client): AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a..."
+    },
+    {
+      "op": "execute_graph_request",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:16",
+      "id": "create_scratch_user"
+    },
+    {
+      "op": "execute_graph_request",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:17",
+      "id": "wait_for_scratch_user"
+    },
+    {
+      "op": "execute_graph_request",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:18",
+      "id": "delete_scratch_user"
     }
   ],
   "branches": [
@@ -132,12 +195,20 @@
       "ref": "run:4"
     },
     {
+      "branch": "enrichment_found_no_manager",
+      "version": "3.0.1",
+      "status": "finished",
+      "expected_outcome": "found_no_manager",
+      "result": "live",
+      "ref": "run:5"
+    },
+    {
       "branch": "enrichment_malformed_select",
       "version": "3.0.1",
       "status": "finished",
       "expected_outcome": "error",
       "result": "live",
-      "ref": "run:5"
+      "ref": "run:6"
     },
     {
       "branch": "listing_prefix_matches",
@@ -145,7 +216,7 @@
       "status": "finished",
       "expected_outcome": "listed",
       "result": "live",
-      "ref": "run:6"
+      "ref": "run:7"
     },
     {
       "branch": "listing_prefix_no_match",
@@ -153,7 +224,7 @@
       "status": "finished",
       "expected_outcome": "no_matches",
       "result": "live",
-      "ref": "run:7"
+      "ref": "run:8"
     },
     {
       "branch": "listing_empty_prefix",
@@ -161,21 +232,17 @@
       "status": "finished",
       "expected_outcome": "listed_all",
       "result": "live",
-      "ref": "run:8"
+      "ref": "run:9"
     }
   ],
   "not_live_testable": [
     {
-      "item": "complete_device_login and complete_auth_login",
-      "reason": "need a person to sign in in a browser; the delegated flows are covered by the offline suite (MSAL against a loopback authority)"
+      "item": "complete_device_login and complete_auth_login: a completed sign-in",
+      "reason": "needs a person to sign in in a browser (human sign-in); the refusals before sign-in are live ops, and the completed flow is covered by the offline suite (MSAL against a loopback authority)"
     },
     {
       "item": "HTTP 429 from Graph",
       "reason": "throttling cannot be provoked on demand; the 429 mock is synthetic and listed in fixtures/registry.py"
-    },
-    {
-      "item": "Graph User Enrichment: Mark Found No Manager",
-      "reason": "needs a scratch user without a manager, created and removed through microsoft-entra-id-v2; the harness has no cross-connector setup. The earlier manual run is in the git history of docs/live-record.json"
     }
   ]
 }

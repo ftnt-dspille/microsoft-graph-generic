@@ -33,7 +33,7 @@ test: setup
 seed: setup
 	$(ENVRUN) $(PYTHON) tools/seed_graph_generic.py
 
-live: setup
+live: setup seed
 	@test -n "$(INSTANCE)" || { echo "usage: make live INSTANCE=<pyfsr-alias>" >&2; exit 2; }
 	$(ENVRUN) $(PYTHON) -m pyfsr.connector_live --instance $(INSTANCE)
 
