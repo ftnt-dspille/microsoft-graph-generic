@@ -36,7 +36,7 @@
             "upn_b"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795906084,
+          "lastModifyDate": 1795996919,
           "collection": "/api/3/workflow_collections/2ffae02f-335d-568b-af37-d88be8bb5779",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/5f5e40f6-130c-51a8-a396-ab7d1a43787a",
@@ -120,7 +120,7 @@
               "arguments": {
                 "connector": "microsoft-graph-generic-v2",
                 "operation": "graph_batch",
-                "config": "9754b009-af07-42b5-a626-15b99dc0e865",
+                "config": "M365 Lab client secret",
                 "params": {
                   "requests": [
                     {
@@ -324,7 +324,7 @@
             "select_fields"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795906084,
+          "lastModifyDate": 1795996919,
           "collection": "/api/3/workflow_collections/2ffae02f-335d-568b-af37-d88be8bb5779",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/c96f9d88-5aea-5192-9ad4-b1d70110eb54",
@@ -408,16 +408,14 @@
               "arguments": {
                 "connector": "microsoft-graph-generic-v2",
                 "operation": "graph_batch",
-                "config": "9754b009-af07-42b5-a626-15b99dc0e865",
+                "config": "M365 Lab client secret",
                 "params": {
                   "requests": [
                     {
-                      "id": "user",
                       "method": "GET",
                       "url": "/users/{{ vars.upn }}?$select={{ vars.select_fields }}"
                     },
                     {
-                      "id": "manager",
                       "method": "GET",
                       "url": "/users/{{ vars.upn }}/manager?$select=userPrincipalName,displayName"
                     }
@@ -444,13 +442,13 @@
                 "conditions": [
                   {
                     "option": "User found",
-                    "condition": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', 'user') | first).status == 200 }}",
+                    "condition": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).status == 200 }}",
                     "step_iri": "/api/3/workflow_steps/4e72a127-e14b-5464-ba8b-b03cd28e52e0",
                     "step_name": "Manager Found"
                   },
                   {
                     "option": "User does not exist",
-                    "condition": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', 'user') | first).status == 404 }}",
+                    "condition": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).status == 404 }}",
                     "step_iri": "/api/3/workflow_steps/2bbff295-2d22-5bfb-bbf6-a62d6b0a8f8f",
                     "step_name": "Mark Not Found"
                   },
@@ -477,7 +475,7 @@
                 "conditions": [
                   {
                     "option": "Manager exists",
-                    "condition": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', 'manager') | first).status == 200 }}",
+                    "condition": "{{ (vars.steps.Enrichment_Batch.data.responses[1]).status == 200 }}",
                     "step_iri": "/api/3/workflow_steps/8f2562ee-bc80-50ed-a3db-248a38c2b897",
                     "step_name": "Mark Found With Manager"
                   },
@@ -502,9 +500,9 @@
               "description": null,
               "arguments": {
                 "outcome": "found_with_manager",
-                "user_id": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', 'user') | first).body.id | default('', true) }}",
-                "user_display_name": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', 'user') | first).body.displayName | default('', true) }}",
-                "manager_upn": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', 'manager') | first).body.userPrincipalName | default('', true) }}",
+                "user_id": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).body.id | default('', true) }}",
+                "user_display_name": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).body.displayName | default('', true) }}",
+                "manager_upn": "{{ (vars.steps.Enrichment_Batch.data.responses[1]).body.userPrincipalName | default('', true) }}",
                 "error_status": 0
               },
               "status": null,
@@ -520,8 +518,8 @@
               "description": null,
               "arguments": {
                 "outcome": "found_no_manager",
-                "user_id": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', 'user') | first).body.id | default('', true) }}",
-                "user_display_name": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', 'user') | first).body.displayName | default('', true) }}",
+                "user_id": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).body.id | default('', true) }}",
+                "user_display_name": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).body.displayName | default('', true) }}",
                 "manager_upn": "",
                 "error_status": 0
               },
@@ -559,7 +557,7 @@
                 "user_id": "",
                 "user_display_name": "",
                 "manager_upn": "",
-                "error_status": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', 'user') | first).status }}"
+                "error_status": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).status }}"
               },
               "status": null,
               "top": "640",
@@ -737,7 +735,7 @@
             "max_pages"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795906084,
+          "lastModifyDate": 1795996919,
           "collection": "/api/3/workflow_collections/2ffae02f-335d-568b-af37-d88be8bb5779",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/4de4053e-d31d-5db9-a702-f827abd5bde9",
@@ -848,7 +846,7 @@
               "arguments": {
                 "connector": "microsoft-graph-generic-v2",
                 "operation": "execute_api_request",
-                "config": "9754b009-af07-42b5-a626-15b99dc0e865",
+                "config": "M365 Lab client secret",
                 "params": {
                   "url": "/v1.0/users",
                   "method": "GET",
@@ -906,7 +904,7 @@
               "arguments": {
                 "connector": "microsoft-graph-generic-v2",
                 "operation": "execute_api_request",
-                "config": "9754b009-af07-42b5-a626-15b99dc0e865",
+                "config": "M365 Lab client secret",
                 "params": {
                   "url": "/v1.0/users",
                   "method": "GET",

@@ -1,127 +1,181 @@
 {
   "connector": "microsoft-graph-generic-v2",
   "version": "3.0.1",
+  "ops_total": 12,
   "ops": [
     {
       "op": "health_check",
       "version": "3.0.1",
-      "status": "pass",
-      "reason": "live call(s) at 3.0.1 returned data (M365 Lab client secret): object with keys: api_version, auth_method, connected, graph_host, scopes"
+      "status": "ok",
+      "note": "token and $metadata",
+      "ref": "op:1"
     },
     {
       "op": "execute_graph_request",
       "version": "3.0.1",
-      "status": "pass",
-      "reason": "live call(s) at 3.0.1 returned data (M365 Lab client secret): object with keys: count, items, pages; object with keys: response, status_code"
+      "status": "ok",
+      "note": "paginated list",
+      "ref": "op:2",
+      "id": "execute_graph_request_users"
+    },
+    {
+      "op": "execute_graph_request",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:3",
+      "id": "execute_graph_request_user"
     },
     {
       "op": "execute_api_request",
       "version": "3.0.1",
-      "status": "pass",
-      "reason": "live call(s) at 3.0.1 returned data (M365 Lab client secret): object with keys: response, status_code"
+      "status": "ok",
+      "note": null,
+      "ref": "op:4",
+      "id": "execute_api_request_sites_root"
     },
     {
       "op": "graph_batch",
       "version": "3.0.1",
-      "status": "pass",
-      "reason": "live call(s) at 3.0.1 returned data (M365 Lab client secret): object with keys: failed_count, failed_ids, responses, status_code, total"
+      "status": "ok",
+      "note": "two sub-requests in one $batch",
+      "ref": "op:5",
+      "id": "graph_batch_lookup"
     },
     {
       "op": "start_device_login",
       "version": "3.0.1",
-      "status": "pass",
-      "reason": "live call(s) at 3.0.1 returned data (M365 Lab device code): object with keys: expires_in, message, scopes, user_code, verification_uri"
-    },
-    {
-      "op": "complete_device_login",
-      "version": "3.0.1",
-      "status": "blocked",
-      "reason": "needs a person to sign in in a browser; the live call made without that sign-in returned: No pending device login. Run Start Device Login first."
+      "status": "ok",
+      "note": "delegated config; starts a pending device code only",
+      "ref": "op:6"
     },
     {
       "op": "get_auth_code_url",
       "version": "3.0.1",
-      "status": "pass",
-      "reason": "live call(s) at 3.0.1 returned data (M365 Lab auth code): object with keys: authorization_url, instructions, redirect_uri"
+      "status": "ok",
+      "note": "delegated config; builds the sign-in URL only",
+      "ref": "op:7"
     },
     {
-      "op": "complete_auth_login",
+      "op": "execute_graph_request",
       "version": "3.0.1",
-      "status": "blocked",
-      "reason": "needs a person to sign in in a browser; the live call made without that sign-in returned: No pending auth-code login. Run Get Auth Code URL first."
+      "status": "expected-error",
+      "note": "404 is an expected refusal",
+      "ref": "op:8",
+      "id": "execute_graph_request_user_missing"
+    },
+    {
+      "op": "execute_graph_request",
+      "version": "3.0.1",
+      "status": "expected-error",
+      "note": "400 is an expected refusal",
+      "ref": "op:9",
+      "id": "execute_graph_request_bad_filter"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "3.0.1",
+      "status": "expected-error",
+      "note": "403 without the application role is an expected refusal",
+      "ref": "op:10",
+      "id": "execute_api_request_forbidden"
+    },
+    {
+      "op": "graph_batch",
+      "version": "3.0.1",
+      "status": "expected-error",
+      "note": "batch URLs must be relative: refused by design",
+      "ref": "op:11",
+      "id": "graph_batch_full_url"
+    },
+    {
+      "op": "health_check",
+      "version": "3.0.1",
+      "status": "needs-provisioning",
+      "note": "401 under a configuration with a wrong client secret",
+      "ref": "op:12",
+      "id": "health_check_bad_secret",
+      "reason": "configuration 'M365 Lab bad secret (capture)' is not on the box"
     }
   ],
   "branches": [
     {
-      "playbook": "Graph Batch - Directory Lookups",
-      "case": "upn_a=test user, upn_b=test user",
-      "status": "pass",
-      "run_pk": "500073",
-      "branch": "Mark All Found",
-      "reason": "finished; branch taken: Mark All Found"
-    },
-    {
-      "playbook": "Graph Batch - Directory Lookups",
-      "case": "upn_a=test user, upn_b=missing user",
-      "status": "pass",
-      "run_pk": "500075",
-      "branch": "Mark Partial",
-      "reason": "finished; branch taken: Mark Partial"
-    },
-    {
-      "playbook": "Graph User Enrichment",
-      "case": "upn=test user",
-      "status": "pass",
-      "run_pk": "500076",
-      "branch": "Mark Found With Manager",
-      "reason": "finished; branch taken: Mark Found With Manager"
-    },
-    {
-      "playbook": "Graph User Enrichment",
-      "case": "upn=missing user",
-      "status": "pass",
-      "run_pk": "500077",
-      "branch": "Mark Not Found",
-      "reason": "finished; branch taken: Mark Not Found"
-    },
-    {
-      "playbook": "Graph User Enrichment",
-      "case": "upn=test user, select_fields=malformed $select",
-      "status": "pass",
-      "run_pk": "500079",
-      "branch": "Mark Error",
-      "reason": "finished; branch taken: Mark Error"
-    },
-    {
-      "playbook": "Graph Paginated User Listing",
-      "case": "name_prefix=prefix of test user's name, max_pages=2",
-      "status": "pass",
-      "run_pk": "500081",
-      "branch": "Mark Listed",
-      "reason": "finished; branch taken: Mark Listed"
-    },
-    {
-      "playbook": "Graph Paginated User Listing",
-      "case": "name_prefix=prefix matching no user, max_pages=2",
-      "status": "pass",
-      "run_pk": "500082",
-      "branch": "Mark No Matches",
-      "reason": "finished; branch taken: Mark No Matches"
-    },
-    {
-      "playbook": "Graph Paginated User Listing",
-      "case": "name_prefix=empty, max_pages=2",
-      "status": "pass",
-      "run_pk": "500083",
-      "branch": "Mark Listed All",
-      "reason": "finished; branch taken: Mark Listed All"
-    },
-    {
-      "branch": "Graph User Enrichment: Mark Found No Manager",
+      "branch": "batch_all_found",
       "version": "3.0.1",
-      "status": "pass",
-      "ref": "502880",
-      "reason": "scratch user with no manager created and removed through microsoft-entra-id-v2 1.0.1; the enrichment batch returned the user with a 404 manager"
+      "status": "finished",
+      "expected_outcome": "all_found",
+      "result": "live",
+      "ref": "run:1"
+    },
+    {
+      "branch": "batch_partial",
+      "version": "3.0.1",
+      "status": "finished",
+      "expected_outcome": "partial",
+      "result": "live",
+      "ref": "run:2"
+    },
+    {
+      "branch": "enrichment_found_with_manager",
+      "version": "3.0.1",
+      "status": "finished",
+      "expected_outcome": "found_with_manager",
+      "result": "live",
+      "ref": "run:3"
+    },
+    {
+      "branch": "enrichment_not_found",
+      "version": "3.0.1",
+      "status": "finished",
+      "expected_outcome": "not_found",
+      "result": "live",
+      "ref": "run:4"
+    },
+    {
+      "branch": "enrichment_malformed_select",
+      "version": "3.0.1",
+      "status": "finished",
+      "expected_outcome": "error",
+      "result": "live",
+      "ref": "run:5"
+    },
+    {
+      "branch": "listing_prefix_matches",
+      "version": "3.0.1",
+      "status": "finished",
+      "expected_outcome": "listed",
+      "result": "live",
+      "ref": "run:6"
+    },
+    {
+      "branch": "listing_prefix_no_match",
+      "version": "3.0.1",
+      "status": "finished",
+      "expected_outcome": "no_matches",
+      "result": "live",
+      "ref": "run:7"
+    },
+    {
+      "branch": "listing_empty_prefix",
+      "version": "3.0.1",
+      "status": "finished",
+      "expected_outcome": "listed_all",
+      "result": "live",
+      "ref": "run:8"
+    }
+  ],
+  "not_live_testable": [
+    {
+      "item": "complete_device_login and complete_auth_login",
+      "reason": "need a person to sign in in a browser; the delegated flows are covered by the offline suite (MSAL against a loopback authority)"
+    },
+    {
+      "item": "HTTP 429 from Graph",
+      "reason": "throttling cannot be provoked on demand; the 429 mock is synthetic and listed in fixtures/registry.py"
+    },
+    {
+      "item": "Graph User Enrichment: Mark Found No Manager",
+      "reason": "needs a scratch user without a manager, created and removed through microsoft-entra-id-v2; the harness has no cross-connector setup. The earlier manual run is in the git history of docs/live-record.json"
     }
   ]
 }

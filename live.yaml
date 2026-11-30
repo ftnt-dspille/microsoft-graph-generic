@@ -46,7 +46,7 @@ ops:
     note: "400 is an expected refusal"
   - op: execute_api_request
     id: execute_api_request_forbidden
-    params: {url: /v1.0/deviceManagement/managedDevices, method: GET, query_params: {"$top": "1"}}
+    params: {url: /beta/admin/serviceAnnouncement/healthOverviews, method: GET}
     expect: error
     expect_error: "403"
     note: "403 without the application role is an expected refusal"
