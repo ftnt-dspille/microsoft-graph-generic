@@ -21,7 +21,7 @@
 # Graph application permission User.Read.All (admin consented) for the user
 # lookups; Mail or other permissions are not needed by these playbooks.
 
-collection: Sample - Microsoft Graph (Generic) v2 - 3.0.0
+collection: Sample - Microsoft Graph (Generic) v2 - 3.0.2
 description: >-
   Use-case playbooks for the "Microsoft Graph (Generic) v2" connector: batched
   directory lookups, user enrichment with manager and not-found branches, and
@@ -325,4 +325,219 @@ playbooks:
           matched_users: []
 
       - name: End Listing
+        type: end
+
+  - name: "Microsoft Graph (Generic) v2: Health Check"
+    description: >-
+      Runs the Health Check operation of the Microsoft Graph (Generic) v2 connector and returns a readable
+      summary. Inputs: none. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: []
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Graph (Generic) v2: Health Check"
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-graph-generic-v2
+        operation: health_check
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Health Check result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Graph (Generic) v2: Execute Graph Request"
+    description: >-
+      Runs the Execute Graph Request operation of the Microsoft Graph (Generic) v2 connector and returns a readable
+      summary. Inputs: url, method, query_params, request_body, extra_headers, max_pages, download, api_version. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs. This sample sends paginate = true (fixed; the fields for that value are the inputs).
+    is_active: true
+    parameters: [url, method, query_params, request_body, extra_headers, max_pages, download, api_version]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Graph (Generic) v2: Execute Graph Request"
+        inputVariables:
+          - {name: url, type: string, label: "URL"}
+          - {name: method, type: string, label: "Method"}
+          - {name: query_params, type: string, label: "Query Parameters"}
+          - {name: request_body, type: string, label: "Request Body"}
+          - {name: extra_headers, type: string, label: "Extra Headers"}
+          - {name: max_pages, type: integer, label: "Max Pages"}
+          - {name: download, type: boolean, label: "Download"}
+          - {name: api_version, type: string, label: "API Version"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-graph-generic-v2
+        operation: execute_graph_request
+        params:
+          paginate: "true"
+          url: "{{ vars.input.params.url }}"
+          method: "{{ vars.input.params.method }}"
+          query_params: "{{ vars.input.params.query_params }}"
+          request_body: "{{ vars.input.params.request_body }}"
+          extra_headers: "{{ vars.input.params.extra_headers }}"
+          max_pages: "{{ vars.input.params.max_pages }}"
+          download: "{{ vars.input.params.download }}"
+          api_version: "{{ vars.input.params.api_version }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Execute Graph Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Graph (Generic) v2: Start Device Login"
+    description: >-
+      Runs the Start Device Login operation of the Microsoft Graph (Generic) v2 connector and returns a readable
+      summary. Inputs: none. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: []
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Graph (Generic) v2: Start Device Login"
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-graph-generic-v2
+        operation: start_device_login
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Start Device Login result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Graph (Generic) v2: Complete Device Login"
+    description: >-
+      Runs the Complete Device Login operation of the Microsoft Graph (Generic) v2 connector and returns a readable
+      summary. Inputs: wait_seconds. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [wait_seconds]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Graph (Generic) v2: Complete Device Login"
+        inputVariables:
+          - {name: wait_seconds, type: integer, label: "Wait Seconds"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-graph-generic-v2
+        operation: complete_device_login
+        params:
+          wait_seconds: "{{ vars.input.params.wait_seconds }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Complete Device Login result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Graph (Generic) v2: Get Auth Code URL"
+    description: >-
+      Runs the Get Auth Code URL operation of the Microsoft Graph (Generic) v2 connector and returns a readable
+      summary. Inputs: none. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: []
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Graph (Generic) v2: Get Auth Code URL"
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-graph-generic-v2
+        operation: get_auth_code_url
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Auth Code URL result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Graph (Generic) v2: Complete Auth Login"
+    description: >-
+      Runs the Complete Auth Login operation of the Microsoft Graph (Generic) v2 connector and returns a readable
+      summary. Inputs: redirected_url, code. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [redirected_url, code]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Graph (Generic) v2: Complete Auth Login"
+        inputVariables:
+          - {name: redirected_url, type: string, label: "Redirected URL"}
+          - {name: code, type: string, label: "Code"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-graph-generic-v2
+        operation: complete_auth_login
+        params:
+          redirected_url: "{{ vars.input.params.redirected_url }}"
+          code: "{{ vars.input.params.code }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Complete Auth Login result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
         type: end

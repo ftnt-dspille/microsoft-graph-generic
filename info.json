@@ -1,7 +1,7 @@
 {
   "name": "microsoft-graph-generic-v2",
   "label": "Microsoft Graph (Generic) v2",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Generic Microsoft Graph connector. Calls any endpoint of the Microsoft Graph REST API with any HTTP method, follows @odata.nextLink pagination, submits $batch request groups, and downloads binary content as base64 - so every Graph surface (users, groups, mail, Teams, Sentinel, Intune, security alerts, whatever your tenant grants) is reachable without connector updates. Authentication supports five methods through MSAL: client secret, client certificate (PEM private key with thumbprint or public certificate, including Subject Name/Issuer), device code (two operations: start, sign in at microsoft.com/devicelogin, complete), authorization code with PKCE for delegated access (two operations: get the sign-in URL, complete with the redirected URL), and Azure managed identity (system- or user-assigned) for FortiSOAR on an Azure VM or Arc server. Delegated tokens persist in the connector configuration between playbook runs. Auth methods that need no user (secret, certificate, managed identity) use app permissions; device code and authorization code act on behalf of the signed-in user.",
   "publisher": "Fortinet",
   "category": "Utilities",
