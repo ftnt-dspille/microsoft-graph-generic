@@ -978,7 +978,7 @@
               "arguments": {
                 "outcome": "listed",
                 "matched_count": "{{ vars.steps.Paged_Listing_Prefix.data.count }}",
-                "matched_users": "{{ vars.steps.Paged_Listing_Prefix.data.items }}"
+                "matched_users": "{{ vars.steps.Paged_Listing_Prefix.data[\"items\"] }}"
               },
               "status": null,
               "top": "770",
@@ -994,7 +994,7 @@
               "arguments": {
                 "outcome": "listed",
                 "matched_count": "{{ vars.steps.Paged_Listing_All.data.count }}",
-                "matched_users": "{{ vars.steps.Paged_Listing_All.data.items }}"
+                "matched_users": "{{ vars.steps.Paged_Listing_All.data[\"items\"] }}"
               },
               "status": null,
               "top": "770",

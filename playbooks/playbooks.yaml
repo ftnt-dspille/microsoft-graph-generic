@@ -306,7 +306,7 @@ playbooks:
         vars:
           outcome: listed
           matched_count: "{{ vars.steps.Paged_Listing_Prefix.data.count }}"
-          matched_users: "{{ vars.steps.Paged_Listing_Prefix.data.items }}"
+          matched_users: '{{ vars.steps.Paged_Listing_Prefix.data["items"] }}'
 
       - name: Mark Listed All
         type: set_variable
@@ -314,7 +314,7 @@ playbooks:
         vars:
           outcome: listed
           matched_count: "{{ vars.steps.Paged_Listing_All.data.count }}"
-          matched_users: "{{ vars.steps.Paged_Listing_All.data.items }}"
+          matched_users: '{{ vars.steps.Paged_Listing_All.data["items"] }}'
 
       - name: Mark No Matches
         type: set_variable
