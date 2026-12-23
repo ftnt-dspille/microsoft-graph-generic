@@ -1,0 +1,47 @@
+{
+  "name": "execute_api_request err-403 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/reports/getOffice365ActiveUserCounts(period='D7')"
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "20e07dcc-3eeb-57d3-b136-c5e48f37ef61",
+      "client-request-id": "e72de99f-3149-5f7e-b0ce-d585454227b4"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "{\"error\":{\"code\":\"S2SUnauthorized\",\"message\":\"Invalid permission.\"}}",
+        "innerError": {
+          "date": "1970-01-01T15:19:03",
+          "request-id": "20e07dcc-3eeb-57d3-b136-c5e48f37ef61",
+          "client-request-id": "e72de99f-3149-5f7e-b0ce-d585454227b4"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--err-403",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,33 @@
+{
+ "schema_version": "1",
+ "name": "microsoft-graph-generic-v2",
+ "version": "3.0.2",
+ "vendor": "Microsoft Graph and Microsoft Entra ID (client credentials)",
+ "product": "Microsoft Graph (Generic) v2",
+ "connector": "call-any-microsoft-graph-endpoint-paging-batch-and-five-sign",
+ "operations": [
+  "health_check",
+  "execute_graph_request",
+  "execute_api_request",
+  "graph_batch",
+  "start_device_login",
+  "complete_device_login",
+  "get_auth_code_url",
+  "complete_auth_login"
+ ],
+ "data_class": "tenant",
+ "recorded_at": null,
+ "sources": [
+  {
+   "vendor": "Microsoft Graph and Microsoft Entra ID (client credentials)",
+   "api_version": "v1.0"
+  }
+ ],
+ "api_version": "v1.0",
+ "match": {
+  "query": "relaxed"
+ },
+ "rewrite_response_urls": [
+  "graph.microsoft.com"
+ ]
+}

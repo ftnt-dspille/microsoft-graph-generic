@@ -1,0 +1,62 @@
+{
+  "name": "execute_api_request ok-paged step 7",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "1"
+      },
+      "$select": {
+        "equalTo": "id,displayName"
+      },
+      "$skiptoken": {
+        "equalTo": "RFNwdAIAACU6Y2FyYUBDU0VGb3J0aVNPQVIxODcub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2ACU6Y2FyYUBDU0VGb3J0aVNPQVIxODcub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2uQAAAAAAAAAAAAA"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "e9cc8842-6d2b-5f9a-9540-dd8e1c2151a0",
+      "client-request-id": "e9cc8842-6d2b-5f9a-9540-dd8e1c2151a0",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,displayName)",
+      "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=1&$select=id%2cdisplayName&$skiptoken=RFNwdAIAACw6RHlsYW5TcGlsbGVAQ1NFRm9ydGlTT0FSMTg3Lm9ubWljcm9zb2Z0LmNvbSlVc2VyXzk3MDdiZjNkLTZkY2ItNGYxNS05YjE4LTQyNmRkY2JlYTM4YgAsOkR5bGFuU3BpbGxlQENTRUZvcnRpU09BUjE4Ny5vbm1pY3Jvc29mdC5jb20pVXNlcl85NzA3YmYzZC02ZGNiLTRmMTUtOWIxOC00MjZkZGNiZWEzOGK5AAAAAAAAAAAAAA",
+      "value": [
+        {
+          "id": "634b99bb-c183-584e-b6e3-666fd14b453c",
+          "displayName": "Dylan Spille"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-paged",
+      "step": 7,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "1",
+          "$select": "id,displayName",
+          "$skiptoken": "RFNwdAIAACU6Y2FyYUBDU0VGb3J0aVNPQVIxODcub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2ACU6Y2FyYUBDU0VGb3J0aVNPQVIxODcub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2uQAAAAAAAAAAAAA"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--ok-paged",
+  "requiredScenarioState": "step-7",
+  "newScenarioState": "step-8"
+}

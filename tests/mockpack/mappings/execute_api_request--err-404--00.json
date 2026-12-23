@@ -1,0 +1,68 @@
+{
+  "name": "execute_api_request err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "10ec0842-00d5-5b78-9142-fd1c1cc4a095",
+      "x-ms-request-id": "f482d612-c2b9-5359-b545-fb7420e72616"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED-JWT"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "auth_method": "Client Secret",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "api_version": "v1.0",
+          "graph_host": "graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "30"
+        },
+        "params": {
+          "method": "GET",
+          "url": "/users/6aff7a5f-2054-5865-a3e8-82bf58567b36"
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "GET /users/6aff7a5f-2054-5865-a3e8-82bf58567b36 returned HTTP 404 Request_ResourceNotFound: Resource '6aff7a5f-2054-5865-a3e8-82bf58567b36' does not exist or one of its queried reference-property objects are not present."
+        }
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--err-404",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

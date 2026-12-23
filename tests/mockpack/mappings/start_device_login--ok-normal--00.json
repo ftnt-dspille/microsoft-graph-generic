@@ -1,0 +1,79 @@
+{
+  "name": "start_device_login ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/devicecode"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "c2ce760a-651a-5b6f-b757-20dcd2f9db2f",
+      "x-ms-request-id": "d028208f-ab36-54d6-a778-47d2882280ad"
+    },
+    "jsonBody": {
+      "user_code": "FB3PMW8GS",
+      "device_code": "FBgABIQEAAAAzF5YPKPwSTqC8XzWCiRLNRXZvU3RzQXJ0aWZhY3RzAQAAAAAAiZISsoc0wV-XHC6lkc9yn8xI_tVaO8siioVsTPx4cNBEirlzFMwuHupaxLJT0wY0UeSkVZE-JuyDiMLg8R0kwfK9vgEkzTzSH6Ye-VJVBXOISWMGYl4ihy0q-7QIhAc3Sp8IE44yFbqUUlKecR2P_gCsCxOEBIarVWNdy9AltZJahGikp48NS5MWIElsUfc0uRhsevVD6q3toj0qNzQ-UvqENH8X_qS-vobaSDb3EREf4GU6RBDhoTYSyQDbQnBbmY5yZbsKvfef3tY9l-ZPbOMW76ymYmwnMtciQkIS5dKssVIMOi-u8wC3oQA4Tc9YVQuB62RVhAQloWOKMUAsmB_9xmD3Sd9l6vFAw9U6eGAhTW6q2n0D2KqWFxFfAZCnuC6CROgBEsTCAO8hq0S_uj1l-snd49mxRMrRl5zdcUM6GHKe6fVNqu5VJf1vKO301t_VftIhEGilFienEbRE1fgXK51QA8_S75WGQReI1WSO3sYGNcaiLf52bJPc2SeJDfWOWl5TUfe6KeofAosDYiOt-r1DE8RitR9VzVi9W7qEOQK60wWZekCIW90KcvUzaxLLR1mOKjBASY-5n4btPEbp14KUHTGlEtnV4Gw29EplKRTPF8NJbbKi063FppdxjttjvjdSz0ua7a2p-rK_0bRI-7AQLWa_dFJgDyG8xk5Pxvtg4CRqcOyZyzzz18jwGBpXsS7KNyU13bQC5LP7YRANx13snvyozki_MoAVJ9FHQ_5l1FxeCZR-EKKnNx4_xNbXledEmCwKGA9I2aCKayAA",
+      "verification_uri": "https://login.microsoft.com/device",
+      "expires_in": 900,
+      "interval": 5,
+      "message": "To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code FB3PMW8GS to authenticate."
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "start_device_login",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default+offline_access+openid+profile"
+      },
+      "case_meta": {
+        "config": {
+          "auth_method": "Device Code",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "api_version": "v1.0",
+          "graph_host": "graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "30",
+          "msal_device_flow": {
+            "user_code": "REDACTED",
+            "device_code": "REDACTED",
+            "verification_uri": "https://login.microsoft.com/device",
+            "expires_in": 900,
+            "interval": 5,
+            "message": "To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code FB3PMW8GS to authenticate.",
+            "expires_at": 1797608045.7784371,
+            "_correlation_id": "c2ce760a-651a-5b6f-b757-20dcd2f9db2f"
+          }
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Starts the device-code flow only (a code is issued, nothing is signed in). The code expires on its own.",
+        "result": {
+          "user_code": "REDACTED",
+          "verification_uri": "https://login.microsoft.com/device",
+          "expires_in": 900,
+          "message": "To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code FB3PMW8GS to authenticate.",
+          "scopes": [
+            "https://graph.microsoft.com/.default"
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

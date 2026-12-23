@@ -1,0 +1,68 @@
+{
+  "name": "execute_api_request err-403 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "de202a3b-899b-5ce9-9436-f51f5729a0c4",
+      "x-ms-request-id": "19c23ab8-3e42-5e59-bd07-3d654ff94334"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED-JWT"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "auth_method": "Client Secret",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "api_version": "v1.0",
+          "graph_host": "graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "30"
+        },
+        "params": {
+          "method": "GET",
+          "url": "/reports/getOffice365ActiveUserCounts(period='D7')"
+        },
+        "variant": "403",
+        "data_class": "tenant",
+        "note": "The report endpoint is refused for this app registration (no reports permission). The 403 body names no permission; the permission is inferred from the endpoint, not verified by a grant.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "GET /reports/getOffice365ActiveUserCounts(period='D7') returned HTTP 403 UnknownError: {\"error\":{\"code\":\"S2SUnauthorized\",\"message\":\"Invalid permission.\"}}"
+        }
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--err-403",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

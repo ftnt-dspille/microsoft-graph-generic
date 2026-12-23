@@ -1,0 +1,46 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/__local/complete_device_login/err-no-pending-flow"
+  },
+  "response": {
+    "status": 204
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "complete_device_login",
+      "case": "err-no-pending-flow",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "local": {
+        "reason": "the case ends inside the connector"
+      },
+      "case_meta": {
+        "config": {
+          "auth_method": "Device Code",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "api_version": "v1.0",
+          "graph_host": "graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "30"
+        },
+        "params": {
+          "wait_seconds": 1
+        },
+        "variant": "refusal",
+        "data_class": "tenant",
+        "note": "Local refusal: no device login was started in this run.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "No pending device login. Run Start Device Login first."
+        }
+      }
+    }
+  }
+}

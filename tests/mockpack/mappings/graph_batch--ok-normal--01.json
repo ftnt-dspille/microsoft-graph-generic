@@ -1,0 +1,80 @@
+{
+  "name": "graph_batch ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/$batch"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "80b3b478-bd76-5e88-8f87-9e24eccfb191",
+      "client-request-id": "635da987-dad8-5157-adc0-991f6228ac14"
+    },
+    "jsonBody": {
+      "responses": [
+        {
+          "id": "1",
+          "status": 200,
+          "headers": {
+            "Cache-Control": "no-cache",
+            "x-ms-resource-unit": "1",
+            "OData-Version": "4.0",
+            "Content-Type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8"
+          },
+          "body": {
+            "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#organization(id,displayName)",
+            "value": [
+              {
+                "id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+                "displayName": "CSE FortiSOAR"
+              }
+            ]
+          }
+        },
+        {
+          "id": "2",
+          "status": 200,
+          "headers": {
+            "Cache-Control": "no-cache",
+            "x-ms-resource-unit": "1",
+            "OData-Version": "4.0",
+            "Content-Type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8"
+          },
+          "body": {
+            "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,displayName)",
+            "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=1&$select=id%2cdisplayName&$skiptoken=RFNwdAIAAQAAACc6YWxpY2lhQENTRUZvcnRpU09BUjE4Ny5vbm1pY3Jvc29mdC5jb20pVXNlcl9kM2NkODA1NS1jMTU3LTQ3YzYtYTY2ZS0yNTQ0MGQ4ZWJhNDi5AAAAAAAAAAAAAA",
+            "value": [
+              {
+                "id": "47d139cb-9e09-51c0-a3cf-298a78b41c34",
+                "displayName": "person-example-6"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "graph_batch",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"requests\": [{\"id\": \"1\", \"method\": \"GET\", \"url\": \"/organization?$select=id,displayName\"}, {\"id\": \"2\", \"method\": \"GET\", \"url\": \"/users?$top=1&$select=id,displayName\"}]}"
+      }
+    }
+  },
+  "scenarioName": "graph_batch--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

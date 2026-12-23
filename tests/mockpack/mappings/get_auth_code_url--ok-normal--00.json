@@ -1,0 +1,59 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/__local/get_auth_code_url/ok-normal"
+  },
+  "response": {
+    "status": 204
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_auth_code_url",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "local": {
+        "reason": "the case ends inside the connector"
+      },
+      "case_meta": {
+        "config": {
+          "auth_method": "Authorization Code",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "api_version": "v1.0",
+          "graph_host": "graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "30",
+          "msal_auth_flow": {
+            "state": "X_-SgzPvufYCr9rfHd_sbQ",
+            "redirect_uri": "http://localhost",
+            "scope": [
+              "profile",
+              "offline_access",
+              "https://graph.microsoft.com/.default",
+              "openid"
+            ],
+            "auth_uri": "https://login.microsoftonline.com/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/authorize?client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&response_type=code&redirect_uri=http%3A%2F%2Flocalhost&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default+offline_access+openid+profile&state=X_-SgzPvufYCr9rfHd_sbQ&code_challenge=8Gz05KKBGWixX9nzUEc5gk3m23x9WqyYFqdCPr7I2Pk&code_challenge_method=S256&nonce=74276277971419f7a84fec830e704eaf3c0807ed70a969d6f12ae6c4c2ac72fb&client_info=1",
+            "code_verifier": "yvswH3VH~q.BVTA52Y2S4fg0G1ghbg5ooK~D9LHyZVC",
+            "nonce": "LYNGTZ35qN1BEDhjLXtYuw",
+            "claims_challenge": null
+          }
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Builds the sign-in URL and PKCE values locally; no vendor call is made.",
+        "result": {
+          "authorization_url": "REDACTED",
+          "redirect_uri": "http://localhost",
+          "instructions": "Open the URL, sign in, and pass the address you were redirected to (including ?code=...) to Complete Auth Login."
+        },
+        "error": null
+      }
+    }
+  }
+}

@@ -139,7 +139,7 @@ class GraphClient:
         api_version = api_version if api_version in VERSIONS else self.auth.config.get(
             'api_version') or 'v1.0'
         path = normalize_graph_url(url, self.auth.graph_host, api_version)
-        full_url = 'https://{0}{1}'.format(self.auth.graph_host, path)
+        full_url = '{0}{1}'.format(self.auth.graph_base, path)
         headers = {
             'Authorization': self._bearer(),
             'Accept': 'application/json',

@@ -1,0 +1,84 @@
+{
+  "name": "execute_api_request err-429 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/organization"
+  },
+  "response": {
+    "status": 429,
+    "headers": {
+      "content-type": "application/json",
+      "retry-after": "30"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "TooManyRequests",
+        "message": "Please retry again later.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "e9ba89f7-d0c5-5a25-861e-0f2c0e7bcb8d",
+          "client-request-id": "bdd75a6a-c62b-5b24-902b-243d20904e10"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-429",
+      "step": 0,
+      "kind": "error",
+      "provenance": "derived",
+      "auth": true,
+      "api_version": "v1.0",
+      "exchange": {
+        "host": "graph.microsoft.com",
+        "query": {},
+        "headers": {
+          "accept": "application/json"
+        },
+        "body": null,
+        "truncated": null
+      },
+      "case_meta": {
+        "connector": "microsoft-graph-generic-v2",
+        "connector_version": "3.0.2",
+        "operation": "execute_api_request",
+        "case": "err-429",
+        "variant": "429",
+        "kind": "error",
+        "provenance": "derived",
+        "data_class": "tenant",
+        "source": {
+          "vendor": "Microsoft Graph and Microsoft Entra ID (client credentials)",
+          "api_version": "v1.0"
+        },
+        "note": "429 with Retry-After. Hand-derived from the Graph error shape. Not produced live: a read-only run cannot trigger throttling or an outage on demand. The token exchange is omitted; replay mints a token.",
+        "config": {
+          "auth_method": "Client Secret",
+          "tenant_id": "e6fbb019-c05d-5109-883c-ebb520acc29b",
+          "client_id": "c71048bd-7f9b-5eeb-b43d-e02e75280ae0",
+          "client_secret": "REDACTED",
+          "api_version": "v1.0",
+          "graph_host": "graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "30"
+        },
+        "params": {
+          "method": "GET",
+          "url": "/organization",
+          "query_params": {
+            "$select": "id,displayName"
+          }
+        },
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "GET /v1.0/organization returned HTTP 429 TooManyRequests: {\"error\": {\"code\": \"TooManyRequests\", \"message\": \"Please retry again later.\", \"innerError\": {\"date\": \"1970-01-01T00:00:00\", \"request-id\": \"e9ba89f7-d0c5-5a25-861e-0f2c0e7bcb8d\", \"client-request-id\": \"bdd75a6a-c62b-5b24-902b-243d20904e10\"}}}"
+        }
+      }
+    }
+  }
+}

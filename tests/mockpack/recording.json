@@ -1,0 +1,314 @@
+{
+  "_about": "Recording plan for soarshelf mocks record. Values written as $env:NAME come from the local env file at run time and are never stored. Every case is read-only unless it says otherwise.",
+  "data_class": "tenant",
+  "connector_config": {
+    "auth_method": "Client Secret",
+    "tenant_id": "$env:M365_TENANT_ID",
+    "client_id": "$env:M365_CLIENT_ID",
+    "client_secret": "$env:M365_CLIENT_SECRET",
+    "api_version": "v1.0",
+    "graph_host": "graph.microsoft.com",
+    "authority_host": "https://login.microsoftonline.com",
+    "verify_ssl": true,
+    "timeout": "30"
+  },
+  "source": {
+    "vendor": "Microsoft Graph and Microsoft Entra ID (client credentials)",
+    "api_version": "v1.0"
+  },
+  "cases": [
+    {
+      "operation": "health_check",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {},
+      "writes": false
+    },
+    {
+      "operation": "health_check",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED-wrong-on-purpose"
+      },
+      "params": {},
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client).",
+      "writes": false
+    },
+    {
+      "operation": "execute_graph_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "method": "GET",
+        "url": "/organization",
+        "query_params": {
+          "$select": "id,displayName"
+        }
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_graph_request",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "method": "GET",
+        "url": "/users",
+        "query_params": {
+          "$filter": "startswith(displayName,'zz-no-such-user-for-mocks')",
+          "$select": "id,displayName"
+        }
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_graph_request",
+      "case": "ok-paged",
+      "kind": "success",
+      "variant": "paged",
+      "params": {
+        "method": "GET",
+        "url": "/users",
+        "query_params": {
+          "$top": "1",
+          "$select": "id,displayName"
+        },
+        "paginate": true,
+        "max_pages": 3
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_graph_request",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "method": "GET",
+        "url": "/users/18ad77b4-6650-5b26-938a-f14d46884bd5"
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_graph_request",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED-wrong-on-purpose"
+      },
+      "params": {
+        "method": "GET",
+        "url": "/organization"
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_graph_request",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "method": "GET",
+        "url": "/reports/getOffice365ActiveUserCounts(period='D7')"
+      },
+      "note": "The report endpoint is refused for this app registration (no reports permission). The 403 body names no permission; the permission is inferred from the endpoint, not verified by a grant.",
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "method": "GET",
+        "url": "/organization",
+        "query_params": {
+          "$select": "id,displayName"
+        }
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-paged",
+      "kind": "success",
+      "variant": "paged",
+      "params": {
+        "method": "GET",
+        "url": "/users",
+        "query_params": {
+          "$top": "1",
+          "$select": "id,displayName"
+        },
+        "paginate": true,
+        "max_pages": 3
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "method": "GET",
+        "url": "/users/18ad77b4-6650-5b26-938a-f14d46884bd5"
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "method": "GET",
+        "url": "/reports/getOffice365ActiveUserCounts(period='D7')"
+      },
+      "note": "The report endpoint is refused for this app registration (no reports permission). The 403 body names no permission; the permission is inferred from the endpoint, not verified by a grant.",
+      "writes": false
+    },
+    {
+      "operation": "graph_batch",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "requests": [
+          {
+            "id": "1",
+            "method": "GET",
+            "url": "/organization?$select=id,displayName"
+          },
+          {
+            "id": "2",
+            "method": "GET",
+            "url": "/users?$top=1&$select=id,displayName"
+          }
+        ]
+      },
+      "writes": false
+    },
+    {
+      "operation": "graph_batch",
+      "case": "ok-partial",
+      "kind": "success",
+      "variant": "partial",
+      "params": {
+        "requests": [
+          {
+            "id": "1",
+            "method": "GET",
+            "url": "/organization?$select=id,displayName"
+          },
+          {
+            "id": "2",
+            "method": "GET",
+            "url": "/users/18ad77b4-6650-5b26-938a-f14d46884bd5"
+          }
+        ]
+      },
+      "note": "The batch itself returns 200; one item inside it returns 404.",
+      "writes": false
+    },
+    {
+      "operation": "graph_batch",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED-wrong-on-purpose"
+      },
+      "params": {
+        "requests": [
+          {
+            "id": "1",
+            "method": "GET",
+            "url": "/organization"
+          }
+        ]
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_auth_code_url",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "config": {
+        "auth_method": "Authorization Code"
+      },
+      "params": {},
+      "note": "Builds the sign-in URL and PKCE values locally; no vendor call is made.",
+      "writes": false
+    },
+    {
+      "operation": "get_auth_code_url",
+      "case": "err-no-client-id",
+      "kind": "error",
+      "variant": "refusal",
+      "config": {
+        "auth_method": "Authorization Code",
+        "client_id": ""
+      },
+      "params": {},
+      "note": "Local refusal: the delegated flow needs a Client ID. No vendor call.",
+      "writes": false
+    },
+    {
+      "operation": "start_device_login",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "config": {
+        "auth_method": "Device Code"
+      },
+      "params": {},
+      "note": "Starts the device-code flow only (a code is issued, nothing is signed in). The code expires on its own.",
+      "writes": false
+    },
+    {
+      "operation": "start_device_login",
+      "case": "err-wrong-auth-method",
+      "kind": "error",
+      "variant": "refusal",
+      "params": {},
+      "note": "Local refusal: the operation applies only when Auth Method is Device Code.",
+      "writes": false
+    },
+    {
+      "operation": "complete_device_login",
+      "case": "err-no-pending-flow",
+      "kind": "error",
+      "variant": "refusal",
+      "config": {
+        "auth_method": "Device Code"
+      },
+      "params": {
+        "wait_seconds": 1
+      },
+      "note": "Local refusal: no device login was started in this run.",
+      "writes": false
+    },
+    {
+      "operation": "complete_auth_login",
+      "case": "err-no-code",
+      "kind": "error",
+      "variant": "refusal",
+      "config": {
+        "auth_method": "Authorization Code"
+      },
+      "params": {
+        "redirected_url": "https://localhost/?error=access_denied"
+      },
+      "note": "Local refusal: the redirect carries no code.",
+      "writes": false
+    }
+  ]
+}

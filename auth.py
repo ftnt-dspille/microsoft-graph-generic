@@ -72,6 +72,40 @@ def _bool_param(value):
     return str(value or '').strip().lower() in ('true', '1', 'yes')
 
 
+def _override_url(value: str, label: str) -> str:
+    """An http(s) URL (path allowed) with no credentials, query or fragment, without a trailing slash."""
+    try:
+        parts = urlparse(value)
+        valid = (parts.scheme in ('http', 'https') and bool(parts.hostname) and not parts.username
+                 and not parts.password and not parts.query and not parts.fragment and '\\' not in value)
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ConnectorError('{0} must be an http or https URL without credentials, query or '
+                             'fragment: {1!r}'.format(label, value))
+    return value.rstrip('/')
+
+
+def graph_base(host: str, default: str, label: str) -> tuple:
+    """(host, base URL) for the Graph Host field.
+
+    A bare hostname (optionally host:port) or an https URL without a path keeps today's behavior:
+    base is https://<host>. An http URL or a URL with a path is the mock/proxy override (for
+    example a mock server pack URL); it is used as the API base as given.
+    """
+    host = (host or '').strip().rstrip('/')
+    if not host:
+        return default, 'https://' + default
+    if '://' in host:
+        parsed = urlparse(host)
+        if parsed.scheme == 'https' and parsed.netloc and not parsed.path:
+            return normalize_host(host, default, label), 'https://' + parsed.netloc
+        base = _override_url(host, label)
+        return urlparse(base).netloc, base
+    host = normalize_host(host, default, label)
+    return host, 'https://' + host
+
+
 def normalize_host(host: str, default: str, label: str) -> str:
     """A bare hostname (optionally host:port), or an error.
 
@@ -94,13 +128,13 @@ def normalize_host(host: str, default: str, label: str) -> str:
 
 def normalize_authority(authority_host: str) -> str:
     host = (authority_host or '').strip().rstrip('/') or DEFAULT_AUTHORITY
-    if not host.startswith('https://'):
+    if '://' not in host:
         host = 'https://' + host
     parsed = urlparse(host)
-    if parsed.scheme != 'https' or not parsed.netloc or parsed.path:
-        raise ConnectorError('Authority Host must be an https host such as '
-                             'https://login.microsoftonline.com')
-    return host
+    if parsed.scheme == 'https' and parsed.netloc and not parsed.path:
+        return host
+    # A path or plain http is the mock/proxy override; MSAL itself still requires https.
+    return _override_url(host, 'Authority Host')
 
 
 class GraphAuth:
@@ -112,7 +146,9 @@ class GraphAuth:
         if self.auth_method not in AUTH_METHODS:
             raise ConnectorError('auth_method must be one of: {0}'.format(', '.join(AUTH_METHODS)))
         self.authority_host = normalize_authority(config.get('authority_host'))
-        self.graph_host = normalize_host(config.get('graph_host'), DEFAULT_GRAPH_HOST, 'Graph Host')
+        self.graph_host, self.graph_base = graph_base(config.get('graph_host'), DEFAULT_GRAPH_HOST, 'Graph Host')
+        # Scopes name the real Graph resource unless a host name was configured (sovereign clouds).
+        self._scope_host = DEFAULT_GRAPH_HOST if self.graph_base != 'https://' + self.graph_host else self.graph_host
         self.tenant_id = (config.get('tenant_id') or '').strip()
         self.client_id = (config.get('client_id') or '').strip()
         self.verify_ssl = _bool_param(config.get('verify_ssl'))
@@ -136,10 +172,10 @@ class GraphAuth:
             parts = [part for part in
                      configured.replace(',', ' ').split(' ') if part.strip()]
             scopes = [part if '://' in part
-                      else 'https://{0}/{1}'.format(self.graph_host, part.lstrip('/'))
+                      else 'https://{0}/{1}'.format(self._scope_host, part.lstrip('/'))
                       for part in parts]
         else:
-            scopes = ['https://{0}/.default'.format(self.graph_host)]
+            scopes = ['https://{0}/.default'.format(self._scope_host)]
         # offline_access is a reserved scope MSAL adds itself for the
         # delegated (public client) flows; passing it raises a ValueError.
         return scopes
@@ -215,7 +251,7 @@ class GraphAuth:
         identity = msal.UserAssignedManagedIdentity(client_id=self.client_id) \
             if self.client_id else msal.SystemAssignedManagedIdentity()
         client = msal.ManagedIdentityClient(identity, http_client=Session())
-        result = client.get_token('https://{0}/.default'.format(self.graph_host))
+        result = client.get_token('https://{0}/.default'.format(self._scope_host))
         return self._checked(result)
 
     def _acquire_delegated(self, connector_info: dict) -> dict:

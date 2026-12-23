@@ -1,0 +1,53 @@
+{
+  "name": "execute_graph_request ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/organization",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,displayName"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "e5ebfebb-a5fd-500f-805f-aee39d76c1ba",
+      "client-request-id": "529c68c5-10d2-5dee-97f1-8de185ffb206",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#organization(id,displayName)",
+      "value": [
+        {
+          "id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "displayName": "CSE FortiSOAR"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_graph_request",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,displayName"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_graph_request--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,88 @@
+{
+  "name": "execute_api_request ok-paged step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "656224a1-fe04-548c-b16a-df37fa8ad3bd",
+      "x-ms-request-id": "2e5deda8-1638-5078-a0b1-2e39aa63f5fe"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED-JWT"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-paged",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "auth_method": "Client Secret",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "api_version": "v1.0",
+          "graph_host": "graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "30"
+        },
+        "params": {
+          "method": "GET",
+          "url": "/users",
+          "query_params": {
+            "$top": "1",
+            "$select": "id,displayName"
+          },
+          "paginate": true,
+          "max_pages": 3
+        },
+        "variant": "paged",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "items": [
+            {
+              "id": "47d139cb-9e09-51c0-a3cf-298a78b41c34",
+              "displayName": "person-4f5d6e0a"
+            },
+            {
+              "id": "50f7c103-9b4b-522c-a6c7-923f554984c5",
+              "displayName": "person-b960d667"
+            },
+            {
+              "id": "ad15534b-b7ec-57a9-bba2-dfaa28ab3ec6",
+              "displayName": "person-3edb00f2"
+            }
+          ],
+          "count": 3,
+          "pages": 3
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--ok-paged",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

@@ -21,7 +21,7 @@
 # Graph application permission User.Read.All (admin consented) for the user
 # lookups; Mail or other permissions are not needed by these playbooks.
 
-collection: Sample - Microsoft Graph (Generic) v2 - 3.0.2
+collection: Sample - Microsoft Graph (Generic) v2 - 3.0.3
 description: >-
   Use-case playbooks for the "Microsoft Graph (Generic) v2" connector: batched
   directory lookups, user enrichment with manager and not-found branches, and

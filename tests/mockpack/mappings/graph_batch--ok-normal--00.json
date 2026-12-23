@@ -1,0 +1,121 @@
+{
+  "name": "graph_batch ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "3f548810-7b0c-5bdf-8ad5-fef920bb3ab4",
+      "x-ms-request-id": "1eb86a65-25a6-5081-9672-47bc1ca7b013"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED-JWT"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "graph_batch",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "auth_method": "Client Secret",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "api_version": "v1.0",
+          "graph_host": "graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "30"
+        },
+        "params": {
+          "requests": [
+            {
+              "id": "1",
+              "method": "GET",
+              "url": "/organization?$select=id,displayName"
+            },
+            {
+              "id": "2",
+              "method": "GET",
+              "url": "/users?$top=1&$select=id,displayName"
+            }
+          ]
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "status_code": 200,
+          "responses": [
+            {
+              "id": "1",
+              "status": 200,
+              "headers": {
+                "Cache-Control": "no-cache",
+                "x-ms-resource-unit": "1",
+                "OData-Version": "4.0",
+                "Content-Type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8"
+              },
+              "body": {
+                "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#organization(id,displayName)",
+                "value": [
+                  {
+                    "id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+                    "displayName": "person-6e8e46d0"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "2",
+              "status": 200,
+              "headers": {
+                "Cache-Control": "no-cache",
+                "x-ms-resource-unit": "1",
+                "OData-Version": "4.0",
+                "Content-Type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8"
+              },
+              "body": {
+                "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,displayName)",
+                "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=1&$select=id%2cdisplayName&$skiptoken=RFNwdAIAAQAAACc6YWxpY2lhQENTRUZvcnRpU09BUjE4Ny5vbm1pY3Jvc29mdC5jb20pVXNlcl9kM2NkODA1NS1jMTU3LTQ3YzYtYTY2ZS0yNTQ0MGQ4ZWJhNDi5AAAAAAAAAAAAAA",
+                "value": [
+                  {
+                    "id": "47d139cb-9e09-51c0-a3cf-298a78b41c34",
+                    "displayName": "person-4f5d6e0a"
+                  }
+                ]
+              }
+            }
+          ],
+          "total": 2,
+          "failed_count": 0,
+          "failed_ids": []
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "graph_batch--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

@@ -9,7 +9,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Graph (Generic) v2 - 3.0.2",
+      "name": "Sample - Microsoft Graph (Generic) v2 - 3.0.3",
       "description": "Use-case playbooks for the \"Microsoft Graph (Generic) v2\" connector: batched directory lookups, user enrichment with manager and not-found branches, and a paginated user listing. Clone these into your own collection before editing; the sample collection is replaced on connector upgrade.",
       "visible": true,
       "image": null,
@@ -139,7 +139,7 @@
                     }
                   ]
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph (Generic) v2",
                 "operationTitle": "Graph Batch",
                 "step_variables": [],
@@ -429,7 +429,7 @@
                     }
                   ]
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph (Generic) v2",
                 "operationTitle": "Graph Batch",
                 "step_variables": [],
@@ -869,7 +869,7 @@
                   "paginate": true,
                   "max_pages": "{{ vars.max_pages }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph (Generic) v2",
                 "operationTitle": "Execute API Request",
                 "step_variables": [],
@@ -931,7 +931,7 @@
                     "ConsistencyLevel": "eventual"
                   }
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph (Generic) v2",
                 "operationTitle": "Execute API Request",
                 "step_variables": [],
@@ -1250,7 +1250,7 @@
               "arguments": {
                 "connector": "microsoft-graph-generic-v2",
                 "operation": "health_check",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph (Generic) v2",
                 "operationTitle": "Health Check",
                 "step_variables": [],
@@ -1495,7 +1495,7 @@
                   "download": "{{ vars.input.params.download }}",
                   "api_version": "{{ vars.input.params.api_version }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph (Generic) v2",
                 "operationTitle": "Execute Graph Request",
                 "step_variables": [],
@@ -1654,7 +1654,7 @@
               "arguments": {
                 "connector": "microsoft-graph-generic-v2",
                 "operation": "start_device_login",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph (Generic) v2",
                 "operationTitle": "Start Device Login",
                 "step_variables": [],
@@ -1828,7 +1828,7 @@
                 "params": {
                   "wait_seconds": "{{ vars.input.params.wait_seconds }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph (Generic) v2",
                 "operationTitle": "Complete Device Login",
                 "step_variables": [],
@@ -1987,7 +1987,7 @@
               "arguments": {
                 "connector": "microsoft-graph-generic-v2",
                 "operation": "get_auth_code_url",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph (Generic) v2",
                 "operationTitle": "Get Auth Code URL",
                 "step_variables": [],
@@ -2171,7 +2171,7 @@
                   "redirected_url": "{{ vars.input.params.redirected_url }}",
                   "code": "{{ vars.input.params.code }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Microsoft Graph (Generic) v2",
                 "operationTitle": "Complete Auth Login",
                 "step_variables": [],

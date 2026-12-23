@@ -1,0 +1,58 @@
+{
+  "name": "execute_api_request ok-paged step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "1"
+      },
+      "$select": {
+        "equalTo": "id,displayName"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "90e9a7bd-268a-546b-9958-392d8bbbb25e",
+      "client-request-id": "f3a02177-53e5-5cda-a2d7-9d4573d65f01",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,displayName)",
+      "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=1&$select=id%2cdisplayName&$skiptoken=RFNwdAIAAQAAACc6YWxpY2lhQENTRUZvcnRpU09BUjE4Ny5vbm1pY3Jvc29mdC5jb20pVXNlcl9kM2NkODA1NS1jMTU3LTQ3YzYtYTY2ZS0yNTQ0MGQ4ZWJhNDi5AAAAAAAAAAAAAA",
+      "value": [
+        {
+          "id": "47d139cb-9e09-51c0-a3cf-298a78b41c34",
+          "displayName": "person-example-6"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-paged",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "1",
+          "$select": "id,displayName"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--ok-paged",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

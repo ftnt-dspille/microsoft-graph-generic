@@ -1,0 +1,47 @@
+{
+  "name": "execute_graph_request err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/6aff7a5f-2054-5865-a3e8-82bf58567b36"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "e5c314fc-ae19-5a8b-be46-16ff4eb8ffd7",
+      "client-request-id": "5387ebfa-c294-5d91-97d5-03fbdef61aee"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Request_ResourceNotFound",
+        "message": "Resource '6aff7a5f-2054-5865-a3e8-82bf58567b36' does not exist or one of its queried reference-property objects are not present.",
+        "innerError": {
+          "date": "1970-01-01T15:18:57",
+          "request-id": "e5c314fc-ae19-5a8b-be46-16ff4eb8ffd7",
+          "client-request-id": "5387ebfa-c294-5d91-97d5-03fbdef61aee"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_graph_request",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_graph_request--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

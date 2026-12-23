@@ -1,0 +1,62 @@
+{
+  "name": "execute_graph_request ok-paged step 5",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "1"
+      },
+      "$select": {
+        "equalTo": "id,displayName"
+      },
+      "$skiptoken": {
+        "equalTo": "RFNwdAIAACQ6Ym9iQENTRUZvcnRpU09BUjE4Ny5vbm1pY3Jvc29mdC5jb20pVXNlcl9hMWEzOTMwMi00MTJmLTRlODktYTdhNS1hZmIzMDYzMjk4ZTIAJDpib2JAQ1NFRm9ydGlTT0FSMTg3Lm9ubWljcm9zb2Z0LmNvbSlVc2VyX2ExYTM5MzAyLTQxMmYtNGU4OS1hN2E1LWFmYjMwNjMyOThlMrkAAAAAAAAAAAAA"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "8975dc5e-0278-5ffe-8c2e-59a07e665a1d",
+      "client-request-id": "8975dc5e-0278-5ffe-8c2e-59a07e665a1d",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,displayName)",
+      "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=1&$select=id%2cdisplayName&$skiptoken=RFNwdAIAACU6Y2FyYUBDU0VGb3J0aVNPQVIxODcub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2ACU6Y2FyYUBDU0VGb3J0aVNPQVIxODcub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2uQAAAAAAAAAAAAA",
+      "value": [
+        {
+          "id": "ad15534b-b7ec-57a9-bba2-dfaa28ab3ec6",
+          "displayName": "person-example-9"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_graph_request",
+      "case": "ok-paged",
+      "step": 5,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "1",
+          "$select": "id,displayName",
+          "$skiptoken": "RFNwdAIAACQ6Ym9iQENTRUZvcnRpU09BUjE4Ny5vbm1pY3Jvc29mdC5jb20pVXNlcl9hMWEzOTMwMi00MTJmLTRlODktYTdhNS1hZmIzMDYzMjk4ZTIAJDpib2JAQ1NFRm9ydGlTT0FSMTg3Lm9ubWljcm9zb2Z0LmNvbSlVc2VyX2ExYTM5MzAyLTQxMmYtNGU4OS1hN2E1LWFmYjMwNjMyOThlMrkAAAAAAAAAAAAA"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_graph_request--ok-paged",
+  "requiredScenarioState": "step-5",
+  "newScenarioState": "step-6"
+}

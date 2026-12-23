@@ -1,0 +1,83 @@
+{
+  "name": "execute_graph_request err-5xx step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/organization"
+  },
+  "response": {
+    "status": 503,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "serviceNotAvailable",
+        "message": "Service is temporarily unavailable. Please try again later.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "2aaed311-96c3-5878-b7b0-eb116e52c9b7",
+          "client-request-id": "767fe1f9-d2af-5d3d-8719-67af62d5f9a4"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_graph_request",
+      "case": "err-5xx",
+      "step": 0,
+      "kind": "error",
+      "provenance": "derived",
+      "auth": true,
+      "api_version": "v1.0",
+      "exchange": {
+        "host": "graph.microsoft.com",
+        "query": {},
+        "headers": {
+          "accept": "application/json"
+        },
+        "body": null,
+        "truncated": null
+      },
+      "case_meta": {
+        "connector": "microsoft-graph-generic-v2",
+        "connector_version": "3.0.2",
+        "operation": "execute_graph_request",
+        "case": "err-5xx",
+        "variant": "5xx",
+        "kind": "error",
+        "provenance": "derived",
+        "data_class": "tenant",
+        "source": {
+          "vendor": "Microsoft Graph and Microsoft Entra ID (client credentials)",
+          "api_version": "v1.0"
+        },
+        "note": "503. Hand-derived from the Graph error shape. Not produced live: a read-only run cannot trigger throttling or an outage on demand. The token exchange is omitted; replay mints a token.",
+        "config": {
+          "auth_method": "Client Secret",
+          "tenant_id": "e6fbb019-c05d-5109-883c-ebb520acc29b",
+          "client_id": "c71048bd-7f9b-5eeb-b43d-e02e75280ae0",
+          "client_secret": "REDACTED",
+          "api_version": "v1.0",
+          "graph_host": "graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "30"
+        },
+        "params": {
+          "method": "GET",
+          "url": "/organization",
+          "query_params": {
+            "$select": "id,displayName"
+          }
+        },
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "GET /v1.0/organization returned HTTP 503 serviceNotAvailable: {\"error\": {\"code\": \"serviceNotAvailable\", \"message\": \"Service is temporarily unavailable. Please try again later.\", \"innerError\": {\"date\": \"1970-01-01T00:00:00\", \"request-id\": \"2aaed311-96c3-5878-b7b0-eb116e52c9b7\", \"client-request-id\": \"767fe1f9-d2af-5d3d-8719-67af62d5f9a4\"}}}"
+        }
+      }
+    }
+  }
+}

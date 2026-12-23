@@ -46,6 +46,10 @@ Sovereign clouds: set Authority Host (for example
 `graph.microsoft.us`). Scopes default to `https://<graph host>/.default`;
 MSAL adds `offline_access` itself for the delegated flows.
 
+Mock server override: Authority Host and Graph Host also accept a full URL, for example
+`https://mock.example.com:8765/msgraph/login` and `https://mock.example.com:8765/msgraph/graph`. Leave them at
+the defaults for the real service; set them to a mock server for demos and tests (MSAL needs an https authority).
+
 ## App registration quick start (client secret)
 
 1. Entra ID > App registrations > New registration.
@@ -120,3 +124,5 @@ caches.
   `playbooks/playbooks.yaml`, deploys the collection, and runs every operation and branch in `live.yaml`.
   Writes `docs/live-record.json`. Add `LIVE_ENV=<envrun file>` to load credentials through `envrun`, and
   `PYFSR="-e /path/to/pyfsr"` for a local pyfsr build with the live harness; the box alias is the pyfsr registry name.
+
+The exact permission each operation needs, with the requests it makes: [docs/permissions.md](docs/permissions.md).

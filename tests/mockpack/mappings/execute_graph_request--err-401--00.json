@@ -1,0 +1,70 @@
+{
+  "name": "execute_graph_request err-401 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "122a1434-5593-5179-943c-994eeb2a2b6d",
+      "x-ms-request-id": "377f5e0f-4c45-59ef-8a93-8d1d401045e9"
+    },
+    "jsonBody": {
+      "error": "invalid_client",
+      "error_description": "AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'db2c5d41-9300-5a3e-b236-a49c3fb2a4b6'. Trace ID: 377f5e0f-4c45-59ef-8a93-8d1d401045e9 Correlation ID: 122a1434-5593-5179-943c-994eeb2a2b6d Timestamp: 1970-01-01 15:18:57Z",
+      "error_codes": [
+        7000215
+      ],
+      "timestamp": "1970-01-01 15:18:57Z",
+      "trace_id": "377f5e0f-4c45-59ef-8a93-8d1d401045e9",
+      "correlation_id": "122a1434-5593-5179-943c-994eeb2a2b6d",
+      "error_uri": "https://login.microsoftonline.com/error?code=7000215"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_graph_request",
+      "case": "err-401",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "auth_method": "Client Secret",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "api_version": "v1.0",
+          "graph_host": "graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "30"
+        },
+        "params": {
+          "method": "GET",
+          "url": "/organization"
+        },
+        "variant": "401",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Authentication failed (invalid_client): AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'db2c5d41-9300-5a3e-b236-a49c3fb2a4b6'. Trace ID: 377f5e0f-4c45-59ef-8a93-8d1d401045e9 Correlation ID: 122a1434-5593-5179-943c-994eeb2a2b6d Timestamp: 1970-01-01 15:18:57Z"
+        }
+      }
+    }
+  }
+}

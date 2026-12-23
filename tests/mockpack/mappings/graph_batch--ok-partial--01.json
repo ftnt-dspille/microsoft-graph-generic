@@ -1,0 +1,80 @@
+{
+  "name": "graph_batch ok-partial step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/$batch"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "6bd8763e-8381-51e8-96e8-4578c898b862",
+      "client-request-id": "fb241d87-ee9b-5550-a13d-7f54c2488b75"
+    },
+    "jsonBody": {
+      "responses": [
+        {
+          "id": "2",
+          "status": 404,
+          "headers": {
+            "Cache-Control": "no-cache",
+            "x-ms-resource-unit": "1",
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "error": {
+              "code": "Request_ResourceNotFound",
+              "message": "Resource '6aff7a5f-2054-5865-a3e8-82bf58567b36' does not exist or one of its queried reference-property objects are not present.",
+              "innerError": {
+                "date": "1970-01-01T15:19:04",
+                "request-id": "6bd8763e-8381-51e8-96e8-4578c898b862",
+                "client-request-id": "fb241d87-ee9b-5550-a13d-7f54c2488b75"
+              }
+            }
+          }
+        },
+        {
+          "id": "1",
+          "status": 200,
+          "headers": {
+            "Cache-Control": "no-cache",
+            "x-ms-resource-unit": "1",
+            "OData-Version": "4.0",
+            "Content-Type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8"
+          },
+          "body": {
+            "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#organization(id,displayName)",
+            "value": [
+              {
+                "id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+                "displayName": "CSE FortiSOAR"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "graph_batch",
+      "case": "ok-partial",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"requests\": [{\"id\": \"1\", \"method\": \"GET\", \"url\": \"/organization?$select=id,displayName\"}, {\"id\": \"2\", \"method\": \"GET\", \"url\": \"/users/6aff7a5f-2054-5865-a3e8-82bf58567b36\"}]}"
+      }
+    }
+  },
+  "scenarioName": "graph_batch--ok-partial",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

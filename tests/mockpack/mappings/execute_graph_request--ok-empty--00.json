@@ -1,0 +1,75 @@
+{
+  "name": "execute_graph_request ok-empty step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "02a11e99-fffc-5a71-a9af-b7e9548fa608",
+      "x-ms-request-id": "d882ffc5-8980-51f9-a6ac-a74f8d83f772"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED-JWT"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_graph_request",
+      "case": "ok-empty",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "auth_method": "Client Secret",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "api_version": "v1.0",
+          "graph_host": "graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "30"
+        },
+        "params": {
+          "method": "GET",
+          "url": "/users",
+          "query_params": {
+            "$filter": "startswith(displayName,'zz-no-such-user-for-mocks')",
+            "$select": "id,displayName"
+          }
+        },
+        "variant": "empty",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "status_code": 200,
+          "response": {
+            "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,displayName)",
+            "value": []
+          }
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "execute_graph_request--ok-empty",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

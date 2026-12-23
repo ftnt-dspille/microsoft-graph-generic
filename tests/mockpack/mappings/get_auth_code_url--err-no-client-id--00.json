@@ -1,0 +1,44 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/__local/get_auth_code_url/err-no-client-id"
+  },
+  "response": {
+    "status": 204
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_auth_code_url",
+      "case": "err-no-client-id",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "local": {
+        "reason": "the case ends inside the connector"
+      },
+      "case_meta": {
+        "config": {
+          "auth_method": "Authorization Code",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "",
+          "client_secret": "REDACTED",
+          "api_version": "v1.0",
+          "graph_host": "graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "30"
+        },
+        "params": {},
+        "variant": "refusal",
+        "data_class": "tenant",
+        "note": "Local refusal: the delegated flow needs a Client ID. No vendor call.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Client ID is required for Authorization Code authentication"
+        }
+      }
+    }
+  }
+}
