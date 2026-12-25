@@ -36,7 +36,7 @@
             "upn_b"
           ],
           "synchronous": false,
-          "lastModifyDate": 1798166109,
+          "lastModifyDate": 1798205319,
           "collection": "/api/3/workflow_collections/23118561-ede2-54cc-9d61-bbfc6e5c9c6a",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/f7995302-bc83-54fd-9f9f-9c8ea5f36ee3",
@@ -328,7 +328,7 @@
             "select_fields"
           ],
           "synchronous": false,
-          "lastModifyDate": 1798166109,
+          "lastModifyDate": 1798205319,
           "collection": "/api/3/workflow_collections/23118561-ede2-54cc-9d61-bbfc6e5c9c6a",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/b4b3178e-ac19-5952-a34c-3c42087379c0",
@@ -450,13 +450,13 @@
                 "conditions": [
                   {
                     "option": "User found",
-                    "condition": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).status == 200 }}",
+                    "condition": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', '0') | first).status == 200 }}",
                     "step_iri": "/api/3/workflow_steps/dad01bc5-9e2b-549d-9733-147c769e652a",
                     "step_name": "Manager Found"
                   },
                   {
                     "option": "User does not exist",
-                    "condition": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).status == 404 }}",
+                    "condition": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', '0') | first).status == 404 }}",
                     "step_iri": "/api/3/workflow_steps/2c8f3f55-fcce-50a8-82a1-eaa1dfc999fc",
                     "step_name": "Mark Not Found"
                   },
@@ -483,7 +483,7 @@
                 "conditions": [
                   {
                     "option": "Manager exists",
-                    "condition": "{{ (vars.steps.Enrichment_Batch.data.responses[1]).status == 200 }}",
+                    "condition": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', '1') | first).status == 200 }}",
                     "step_iri": "/api/3/workflow_steps/333ffc51-e12c-573d-a30d-095f0ccc5dd6",
                     "step_name": "Mark Found With Manager"
                   },
@@ -508,9 +508,9 @@
               "description": null,
               "arguments": {
                 "outcome": "found_with_manager",
-                "user_id": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).body.id | default('', true) }}",
-                "user_display_name": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).body.displayName | default('', true) }}",
-                "manager_upn": "{{ (vars.steps.Enrichment_Batch.data.responses[1]).body.userPrincipalName | default('', true) }}",
+                "user_id": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', '0') | first).body.id | default('', true) }}",
+                "user_display_name": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', '0') | first).body.displayName | default('', true) }}",
+                "manager_upn": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', '1') | first).body.userPrincipalName | default('', true) }}",
                 "error_status": 0
               },
               "status": null,
@@ -526,8 +526,8 @@
               "description": null,
               "arguments": {
                 "outcome": "found_no_manager",
-                "user_id": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).body.id | default('', true) }}",
-                "user_display_name": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).body.displayName | default('', true) }}",
+                "user_id": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', '0') | first).body.id | default('', true) }}",
+                "user_display_name": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', '0') | first).body.displayName | default('', true) }}",
                 "manager_upn": "",
                 "error_status": 0
               },
@@ -565,7 +565,7 @@
                 "user_id": "",
                 "user_display_name": "",
                 "manager_upn": "",
-                "error_status": "{{ (vars.steps.Enrichment_Batch.data.responses[0]).status }}"
+                "error_status": "{{ (vars.steps.Enrichment_Batch.data.responses | selectattr('id', 'equalto', '0') | first).status }}"
               },
               "status": null,
               "top": "640",
@@ -743,7 +743,7 @@
             "max_pages"
           ],
           "synchronous": false,
-          "lastModifyDate": 1798166109,
+          "lastModifyDate": 1798205319,
           "collection": "/api/3/workflow_collections/23118561-ede2-54cc-9d61-bbfc6e5c9c6a",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/ee912ba1-a884-57b2-aaae-92de5b4ffdc7",
@@ -1197,7 +1197,7 @@
             "upn"
           ],
           "synchronous": false,
-          "lastModifyDate": 1798166109,
+          "lastModifyDate": 1798205319,
           "collection": "/api/3/workflow_collections/23118561-ede2-54cc-9d61-bbfc6e5c9c6a",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/042324b3-5c51-5c6c-8f95-e3dc0ad25891",
@@ -1875,7 +1875,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1798166109,
+          "lastModifyDate": 1798205319,
           "collection": "/api/3/workflow_collections/23118561-ede2-54cc-9d61-bbfc6e5c9c6a",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/3f0de4cb-a6c6-5300-a171-a825f6586174",
@@ -2043,7 +2043,7 @@
             "api_version"
           ],
           "synchronous": false,
-          "lastModifyDate": 1798166109,
+          "lastModifyDate": 1798205319,
           "collection": "/api/3/workflow_collections/23118561-ede2-54cc-9d61-bbfc6e5c9c6a",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/a088b53f-c6a5-5f4c-8727-c453e7771f50",
@@ -2279,7 +2279,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1798166109,
+          "lastModifyDate": 1798205319,
           "collection": "/api/3/workflow_collections/23118561-ede2-54cc-9d61-bbfc6e5c9c6a",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/e664becc-f9bf-5365-863e-5acb3fcaafb4",
@@ -2440,7 +2440,7 @@
             "wait_seconds"
           ],
           "synchronous": false,
-          "lastModifyDate": 1798166109,
+          "lastModifyDate": 1798205319,
           "collection": "/api/3/workflow_collections/23118561-ede2-54cc-9d61-bbfc6e5c9c6a",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/6aeb8865-75f1-5cb5-9514-54166d441044",
@@ -2612,7 +2612,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1798166109,
+          "lastModifyDate": 1798205319,
           "collection": "/api/3/workflow_collections/23118561-ede2-54cc-9d61-bbfc6e5c9c6a",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/01db2533-25e2-5f90-b545-5235000c253d",
@@ -2774,7 +2774,7 @@
             "code"
           ],
           "synchronous": false,
-          "lastModifyDate": 1798166109,
+          "lastModifyDate": 1798205319,
           "collection": "/api/3/workflow_collections/23118561-ede2-54cc-9d61-bbfc6e5c9c6a",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/27b1d954-50cc-5027-b67f-b5598024ad2a",
