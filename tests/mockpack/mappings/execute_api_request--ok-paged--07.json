@@ -12,7 +12,7 @@
         "equalTo": "id,displayName"
       },
       "$skiptoken": {
-        "equalTo": "RFNwdAIAACU6Y2FyYUBDU0VGb3J0aVNPQVIxODcub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2ACU6Y2FyYUBDU0VGb3J0aVNPQVIxODcub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2uQAAAAAAAAAAAAA"
+        "equalTo": "RFNwdAIAACU6Y2FyYUBjb250b3NvZXhhbXBsZTEub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2ACU6Y2FyYUBjb250b3NvZXhhbXBsZTEub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2uQAAAAAAAAAAAAA"
       }
     }
   },
@@ -26,7 +26,7 @@
     },
     "jsonBody": {
       "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,displayName)",
-      "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=1&$select=id%2cdisplayName&$skiptoken=RFNwdAIAACw6RHlsYW5TcGlsbGVAQ1NFRm9ydGlTT0FSMTg3Lm9ubWljcm9zb2Z0LmNvbSlVc2VyXzk3MDdiZjNkLTZkY2ItNGYxNS05YjE4LTQyNmRkY2JlYTM4YgAsOkR5bGFuU3BpbGxlQENTRUZvcnRpU09BUjE4Ny5vbm1pY3Jvc29mdC5jb20pVXNlcl85NzA3YmYzZC02ZGNiLTRmMTUtOWIxOC00MjZkZGNiZWEzOGK5AAAAAAAAAAAAAA",
+      "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=1&$select=id%2cdisplayName&$skiptoken=RFNwdAIAACw6U2FtcGxlVXNlcjFAY29udG9zb2V4YW1wbGUxLm9ubWljcm9zb2Z0LmNvbSlVc2VyXzk3MDdiZjNkLTZkY2ItNGYxNS05YjE4LTQyNmRkY2JlYTM4YgAsOlNhbXBsZVVzZXIxQGNvbnRvc29leGFtcGxlMS5vbm1pY3Jvc29mdC5jb20pVXNlcl85NzA3YmYzZC02ZGNiLTRmMTUtOWIxOC00MjZkZGNiZWEzOGK5AAAAAAAAAAAAAA",
       "value": [
         {
           "id": "634b99bb-c183-584e-b6e3-666fd14b453c",
@@ -47,7 +47,7 @@
         "query": {
           "$top": "1",
           "$select": "id,displayName",
-          "$skiptoken": "RFNwdAIAACU6Y2FyYUBDU0VGb3J0aVNPQVIxODcub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2ACU6Y2FyYUBDU0VGb3J0aVNPQVIxODcub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2uQAAAAAAAAAAAAA"
+          "$skiptoken": "RFNwdAIAACU6Y2FyYUBjb250b3NvZXhhbXBsZTEub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2ACU6Y2FyYUBjb250b3NvZXhhbXBsZTEub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2uQAAAAAAAAAAAAA"
         },
         "request_headers": {
           "accept": "application/json"

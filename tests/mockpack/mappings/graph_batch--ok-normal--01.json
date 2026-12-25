@@ -28,7 +28,7 @@
             "value": [
               {
                 "id": "5c69158a-5cf6-5454-a917-3842bff7700a",
-                "displayName": "CSE FortiSOAR"
+                "displayName": "Contoso Lab"
               }
             ]
           }
@@ -44,7 +44,7 @@
           },
           "body": {
             "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,displayName)",
-            "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=1&$select=id%2cdisplayName&$skiptoken=RFNwdAIAAQAAACc6YWxpY2lhQENTRUZvcnRpU09BUjE4Ny5vbm1pY3Jvc29mdC5jb20pVXNlcl9kM2NkODA1NS1jMTU3LTQ3YzYtYTY2ZS0yNTQ0MGQ4ZWJhNDi5AAAAAAAAAAAAAA",
+            "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=1&$select=id%2cdisplayName&$skiptoken=RFNwdAIAAQAAACc6YWxpY2lhQGNvbnRvc29leGFtcGxlMS5vbm1pY3Jvc29mdC5jb20pVXNlcl9kM2NkODA1NS1jMTU3LTQ3YzYtYTY2ZS0yNTQ0MGQ4ZWJhNDi5AAAAAAAAAAAAAA",
             "value": [
               {
                 "id": "47d139cb-9e09-51c0-a3cf-298a78b41c34",
