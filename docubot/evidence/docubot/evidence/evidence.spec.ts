@@ -9,7 +9,7 @@ const C = {
   label: 'Microsoft Graph (Generic) v2',
   config: 'M365 Lab client secret',
   runName: 'Graph User Enrichment',
-  runPk: '535536',
+  runPk: '720334',
   runExpect: 'User Enrichment',
   outputSteps: ['Enrichment Batch'],
 };
