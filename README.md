@@ -62,6 +62,18 @@ the defaults for the real service; set them to a mock server for demos and tests
 Health Check acquires a token and GETs `/$metadata`, the one endpoint any
 valid Graph token can read.
 
+## Use-case playbooks
+
+| Playbook | What it does | Stops without a change when | Permission (application) |
+|---|---|---|---|
+| Graph Batch - Contain an Account | Reads the account and its latest sign-ins in one batch, asks an analyst, disables it and signs it out in a second batch, then reads it back | the analyst declines, or the account is unknown, already disabled or badly written | read: `User.Read.All`, `AuditLog.Read.All`; contain: `User.EnableDisableAccount.All`, `User.RevokeSessions.All` |
+| Graph Batch - Directory Lookups | Looks two users up in one call | | `User.Read.All` |
+| Graph User Enrichment | Reads a user and the manager | | `User.Read.All` |
+| Graph Paginated User Listing | Lists users page by page | | `User.Read.All` |
+
+Without `AuditLog.Read.All` the containment still works and says that the sign-ins are not readable. It ran on a FortiSOAR box
+against a stateful mock server, not against a real tenant. The permissions come from the Graph reference.
+
 ## Tests
 
 ```

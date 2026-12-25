@@ -72,7 +72,7 @@ playbooks:
         next: Batch Result
         connector: microsoft-graph-generic-v2
         operation: graph_batch
-        config: M365 Lab client secret
+        config: ''
         params:
           requests:
             - {id: "a", method: GET, url: "/users/{{ vars.upn_a }}?$select=id,userPrincipalName,displayName"}
@@ -141,7 +141,7 @@ playbooks:
         next: User Found
         connector: microsoft-graph-generic-v2
         operation: graph_batch
-        config: M365 Lab client secret
+        config: ''
         params:
           requests:
             # Graph answers in request order: response 0 is the user, response 1 the manager.
@@ -256,7 +256,7 @@ playbooks:
         next: Listing Result All
         connector: microsoft-graph-generic-v2
         operation: execute_api_request
-        config: M365 Lab client secret
+        config: ''
         params:
           url: /v1.0/users
           method: GET
@@ -279,7 +279,7 @@ playbooks:
         next: Listing Result Prefix
         connector: microsoft-graph-generic-v2
         operation: execute_api_request
-        config: M365 Lab client secret
+        config: ''
         params:
           url: /v1.0/users
           method: GET
@@ -325,6 +325,176 @@ playbooks:
           matched_users: []
 
       - name: End Listing
+        type: end
+
+  - name: Graph Batch - Contain an Account
+    description: >-
+      Contains a compromised account with two Graph $batch requests. The first reads the account and its
+      latest sign-ins; an analyst then approves or declines; the second disables the account and, only if
+      that worked, revokes its sessions. A separate read proves the account is off. Stops without a change
+      when the name is not valid, the account does not exist or is already disabled, or the analyst
+      declines.
+
+      Input: upn (user principal name).
+      Outputs: outcome (contained, not_confirmed, declined, already_disabled, not_found, bad_input), summary.
+      Permissions (application): to read, User.Read.All and AuditLog.Read.All (without it the sign-ins are
+      left out); to contain, User.EnableDisableAccount.All and User.RevokeSessions.All.
+    is_active: true
+    debug: true
+    parameters: [upn]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Run Contain an Account
+        inputVariables:
+          - {name: upn, type: string, label: User Principal Name}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: Name Is Valid
+        vars:
+          upn: "{{ vars.input.params.upn | default('', true) | trim }}"
+
+      - name: Name Is Valid
+        type: decision
+        conditions:
+          - display: A user principal name
+            when: "{{ vars.upn | regex_search('^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+$') is not none }}"
+            next: Look Up Account
+        default: Mark Bad Input
+
+      - name: Look Up Account
+        type: connector
+        next: Read Answers
+        connector: microsoft-graph-generic-v2
+        operation: graph_batch
+        config: ''
+        params:
+          requests:
+            - id: account
+              method: GET
+              url: "/users/{{ vars.upn }}?$select=id,displayName,userPrincipalName,accountEnabled"
+            - id: signins
+              method: GET
+              url: "/auditLogs/signIns?$filter=userPrincipalName%20eq%20'{{ vars.upn }}'&$top=5"
+
+      - name: Read Answers
+        type: set_variable
+        next: Account State
+        vars:
+          account_status: "{{ (vars.steps.Look_Up_Account.data.responses | selectattr('id', 'equalto', 'account') | first).status }}"
+          account: "{{ (vars.steps.Look_Up_Account.data.responses | selectattr('id', 'equalto', 'account') | first).body }}"
+          signins_text: "{% set s = vars.steps.Look_Up_Account.data.responses | selectattr('id', 'equalto', 'signins') | first %}{% if s.status == 200 %}{% for r in s.body.value %}{{ r.createdDateTime[:16] }} from {{ r.ipAddress }} ({{ 'succeeded' if r.status.errorCode == 0 else 'failed' }}){{ '; ' if not loop.last }}{% else %}none{% endfor %}{% else %}not readable (status {{ s.status }}){% endif %}"
+
+      - name: Account State
+        type: decision
+        conditions:
+          - display: Not found
+            when: "{{ vars.account_status | int != 200 }}"
+            next: Mark Not Found
+          - display: Already disabled
+            when: "{{ vars.account_status | int == 200 and not vars.account.accountEnabled }}"
+            next: Mark Already Disabled
+        default: Ask Analyst
+
+      - name: Ask Analyst
+        type: manual_input
+        title: "Contain {{ vars.account.displayName }}?"
+        description: >-
+          <b>{{ vars.account.userPrincipalName }}</b> is enabled.<br>Latest sign-ins: {{ vars.signins_text }}.<br><br>
+          <b>Contain</b> disables the account and signs it out everywhere. <b>Leave it</b> changes nothing.
+        options:
+          - display: Contain
+            primary: true
+            next: Contain Account
+          - display: Leave it
+            next: Mark Declined
+
+      - name: Contain Account
+        type: connector
+        next: Read Back
+        connector: microsoft-graph-generic-v2
+        operation: graph_batch
+        config: ''
+        params:
+          requests:
+            - id: disable
+              method: PATCH
+              url: "/users/{{ vars.account.id }}"
+              headers: {Content-Type: application/json}
+              body: {accountEnabled: false}
+            - id: revoke
+              method: POST
+              url: "/users/{{ vars.account.id }}/revokeSignInSessions"
+              dependsOn: [disable]
+
+      - name: Read Back
+        type: connector
+        next: Is It Off
+        connector: microsoft-graph-generic-v2
+        operation: execute_api_request
+        config: ''
+        params:
+          url: "/v1.0/users/{{ vars.account.id }}"
+          method: GET
+          query_params:
+            "$select": "id,displayName,accountEnabled,signInSessionsValidFromDateTime"
+
+      - name: Is It Off
+        type: decision
+        conditions:
+          - display: Disabled and signed out
+            when: "{{ vars.steps.Contain_Account.data.failed_count == 0 and vars.steps.Read_Back.data.response.accountEnabled == false }}"
+            next: Mark Contained
+        default: Mark Not Confirmed
+
+      - name: Mark Contained
+        type: set_variable
+        next: End Containment
+        vars:
+          outcome: contained
+          summary: "{{ vars.account.displayName }} ({{ vars.upn }}) is contained. Read back: the account is disabled, and sessions from before {{ vars.steps.Read_Back.data.response.signInSessionsValidFromDateTime }} no longer work."
+
+      - name: Mark Not Confirmed
+        type: set_variable
+        next: End Containment
+        vars:
+          outcome: not_confirmed
+          summary: "Check {{ vars.upn }} by hand. Failed calls: {{ vars.steps.Contain_Account.data.failed_ids | join(', ') or 'none' }}. Read back: the account is {{ {true: 'enabled', false: 'disabled'}.get(vars.steps.Read_Back.data.response.accountEnabled, 'in an unknown state') }}."
+
+      - name: Mark Declined
+        type: set_variable
+        next: End Containment
+        vars:
+          outcome: declined
+          summary: "The analyst left {{ vars.upn }} as it is. Nothing was changed."
+
+      - name: Mark Already Disabled
+        type: set_variable
+        next: End Containment
+        vars:
+          outcome: already_disabled
+          summary: "{{ vars.upn }} is already disabled. Nothing was changed."
+
+      - name: Mark Not Found
+        type: set_variable
+        next: End Containment
+        vars:
+          outcome: not_found
+          summary: "Graph answered {{ vars.account_status }} for {{ vars.upn }}. Nothing was changed."
+
+      - name: Mark Bad Input
+        type: set_variable
+        next: End Containment
+        vars:
+          outcome: bad_input
+          summary: "'{{ vars.upn }}' is not a user principal name. Graph was not called."
+
+      - name: End Containment
         type: end
 
   - name: "Microsoft Graph (Generic) v2: Health Check"
