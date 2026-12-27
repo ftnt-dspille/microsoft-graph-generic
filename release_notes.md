@@ -1,5 +1,11 @@
 # Release notes
 
+## 3.0.4
+
+- New playbook "Graph Batch - Contain an Account": reads an account and its latest sign-ins in one batch, asks an analyst, disables the account and signs it out, then reads it back.
+- "Graph User Enrichment" reads batch answers by request id. Before, it went by position, and Graph can answer in another order.
+- Not proven live: the new playbook ran on a FortiSOAR box against a mock server, not against a real tenant.
+
 ## 3.0.3
 
 - Optional base-URL override fields (leave empty for the real service; set to a mock server for demos and tests). With the fields empty nothing changes.
